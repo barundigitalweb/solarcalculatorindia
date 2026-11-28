@@ -32,6 +32,7 @@ function singleSitemap() {
 
 export default defineConfig({
   site: 'https://solarcalculatorindia.com',
+  trailingSlash: 'always',
   output: 'static',
   integrations: [
     tailwind(),

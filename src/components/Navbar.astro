@@ -1,15 +1,6 @@
 ---
-const currentPath = Astro.url.pathname;
-
-const navLinks = [
-  { href: '/', label: 'Calculator' },
-  { href: '/pm-surya-ghar-subsidy-calculator', label: 'PM Surya Ghar' },
-  { href: '/3kw-solar-panel-cost-calculator', label: '3 kW System (🔥 Most Popular)' },
-  { href: '/sbi-solar-loan-emi-calculator', label: 'Solar Loan EMI' },
-  { href: '/solar-calculator-west-bengal', label: 'West Bengal' },
-  { href: '/solar-calculator-maharashtra', label: 'Maharashtra' },
-  { href: '/solar-calculator-uttar-pradesh', label: 'Uttar Pradesh' },
-];
+const rawPath = Astro.url.pathname;
+const currentPath = rawPath.endsWith('/') ? rawPath : `${rawPath}/`;
 ---
 
 <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-xs">
@@ -35,7 +26,7 @@ const navLinks = [
           <span class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight font-display leading-none">
             SolarCalculator<span class="text-emerald-600">India</span>
           </span>
-          <span class="text-[10px] sm:text-[11px] font-semibold text-slate-400 uppercase tracking-widest mt-0.5">
+          <span class="text-[10px] sm:text-[11px] font-semibold text-slate-500 uppercase tracking-widest mt-0.5">
             Rooftop & Subsidy Guide
           </span>
         </div>
@@ -50,20 +41,20 @@ const navLinks = [
           Calculator
         </a>
         <a 
-          href="/pm-surya-ghar-subsidy-calculator" 
-          class={`px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors ${currentPath === '/pm-surya-ghar-subsidy-calculator' ? 'text-emerald-700 bg-emerald-50' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'}`}
+          href="/pm-surya-ghar-subsidy-calculator/" 
+          class={`px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors ${currentPath === '/pm-surya-ghar-subsidy-calculator/' ? 'text-emerald-700 bg-emerald-50' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'}`}
         >
           PM Surya Ghar Subsidy
         </a>
         <a 
-          href="/3kw-solar-panel-cost-calculator" 
-          class={`px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors ${currentPath === '/3kw-solar-panel-cost-calculator' ? 'text-emerald-700 bg-emerald-50' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'}`}
+          href="/3kw-solar-panel-cost-calculator/" 
+          class={`px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors ${currentPath === '/3kw-solar-panel-cost-calculator/' ? 'text-emerald-700 bg-emerald-50' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'}`}
         >
           3 kW System (₹78k)
         </a>
         <a 
-          href="/sbi-solar-loan-emi-calculator" 
-          class={`px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors ${currentPath === '/sbi-solar-loan-emi-calculator' ? 'text-emerald-700 bg-emerald-50' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'}`}
+          href="/sbi-solar-loan-emi-calculator/" 
+          class={`px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors ${currentPath === '/sbi-solar-loan-emi-calculator/' ? 'text-emerald-700 bg-emerald-50' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'}`}
         >
           Solar Loan EMI
         </a>
@@ -82,25 +73,25 @@ const navLinks = [
             </svg>
           </button>
           <div class="absolute right-0 top-full mt-1 w-56 bg-white rounded-2xl shadow-xl border border-slate-200 p-2 hidden group-hover:block animate-in fade-in zoom-in-95 duration-150">
-            <a href="/solar-calculator-rajasthan" class="block px-3 py-2 rounded-xl text-xs font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700">
+            <a href="/solar-calculator-rajasthan/" class="block px-3 py-2 rounded-xl text-xs font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700">
               Rajasthan (5.5 Sun Hours) ☀️
             </a>
-            <a href="/solar-calculator-delhi" class="block px-3 py-2 rounded-xl text-xs font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700">
+            <a href="/solar-calculator-delhi/" class="block px-3 py-2 rounded-xl text-xs font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700">
               Delhi NCR (₹3/unit GBI) ⚡
             </a>
-            <a href="/solar-calculator-karnataka" class="block px-3 py-2 rounded-xl text-xs font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700">
+            <a href="/solar-calculator-karnataka/" class="block px-3 py-2 rounded-xl text-xs font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700">
               Karnataka (BESCOM) 🏢
             </a>
-            <a href="/solar-calculator-maharashtra" class="block px-3 py-2 rounded-xl text-xs font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700">
+            <a href="/solar-calculator-maharashtra/" class="block px-3 py-2 rounded-xl text-xs font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700">
               Maharashtra (MSEDCL)
             </a>
-            <a href="/solar-calculator-gujarat" class="block px-3 py-2 rounded-xl text-xs font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700">
+            <a href="/solar-calculator-gujarat/" class="block px-3 py-2 rounded-xl text-xs font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700">
               Gujarat (Surya Gujarat)
             </a>
-            <a href="/solar-calculator-uttar-pradesh" class="block px-3 py-2 rounded-xl text-xs font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700">
+            <a href="/solar-calculator-uttar-pradesh/" class="block px-3 py-2 rounded-xl text-xs font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700">
               Uttar Pradesh (UPPCL & UPNEDA)
             </a>
-            <a href="/solar-calculator-west-bengal" class="block px-3 py-2 rounded-xl text-xs font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700">
+            <a href="/solar-calculator-west-bengal/" class="block px-3 py-2 rounded-xl text-xs font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700">
               West Bengal (WBSEDCL & CESC)
             </a>
           </div>
@@ -142,30 +133,30 @@ const navLinks = [
     <a href="/" class="block px-3 py-2 rounded-xl text-sm font-semibold text-slate-800 hover:bg-emerald-50 hover:text-emerald-700">
       Home - Solar Subsidy Calculator
     </a>
-    <a href="/pm-surya-ghar-subsidy-calculator" class="block px-3 py-2 rounded-xl text-sm font-semibold text-slate-800 hover:bg-emerald-50 hover:text-emerald-700">
+    <a href="/pm-surya-ghar-subsidy-calculator/" class="block px-3 py-2 rounded-xl text-sm font-semibold text-slate-800 hover:bg-emerald-50 hover:text-emerald-700">
       PM Surya Ghar Scheme Rules
     </a>
-    <a href="/1kw-solar-panel-cost-calculator" class="block px-3 py-2 rounded-xl text-sm font-semibold text-slate-800 hover:bg-emerald-50 hover:text-emerald-700">
+    <a href="/1kw-solar-panel-cost-calculator/" class="block px-3 py-2 rounded-xl text-sm font-semibold text-slate-800 hover:bg-emerald-50 hover:text-emerald-700">
       1 kW Solar System (₹30k Subsidy)
     </a>
-    <a href="/2kw-solar-panel-cost-calculator" class="block px-3 py-2 rounded-xl text-sm font-semibold text-slate-800 hover:bg-emerald-50 hover:text-emerald-700">
+    <a href="/2kw-solar-panel-cost-calculator/" class="block px-3 py-2 rounded-xl text-sm font-semibold text-slate-800 hover:bg-emerald-50 hover:text-emerald-700">
       2 kW Solar System (₹60k Subsidy)
     </a>
-    <a href="/3kw-solar-panel-cost-calculator" class="block px-3 py-2 rounded-xl text-sm font-semibold text-slate-800 hover:bg-emerald-50 hover:text-emerald-700">
+    <a href="/3kw-solar-panel-cost-calculator/" class="block px-3 py-2 rounded-xl text-sm font-semibold text-slate-800 hover:bg-emerald-50 hover:text-emerald-700">
       3 kW Solar System (₹78k Subsidy)
     </a>
-    <a href="/sbi-solar-loan-emi-calculator" class="block px-3 py-2 rounded-xl text-sm font-semibold text-slate-800 hover:bg-emerald-50 hover:text-emerald-700">
+    <a href="/sbi-solar-loan-emi-calculator/" class="block px-3 py-2 rounded-xl text-sm font-semibold text-slate-800 hover:bg-emerald-50 hover:text-emerald-700">
       SBI Solar Loan EMI (@ 7%)
     </a>
     <div class="pt-2 border-t border-slate-100">
       <span class="text-xs font-bold text-slate-500 uppercase tracking-wider px-3 block mb-1">State DISCOM Portals</span>
-      <a href="/solar-calculator-rajasthan" class="block px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-50">Rajasthan (5.5 Sun Hours)</a>
-      <a href="/solar-calculator-delhi" class="block px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-50">Delhi NCR (₹3/unit GBI)</a>
-      <a href="/solar-calculator-karnataka" class="block px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-50">Karnataka (BESCOM)</a>
-      <a href="/solar-calculator-maharashtra" class="block px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-50">Maharashtra (MSEDCL)</a>
-      <a href="/solar-calculator-gujarat" class="block px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-50">Gujarat (Surya Gujarat)</a>
-      <a href="/solar-calculator-uttar-pradesh" class="block px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-50">Uttar Pradesh (UPPCL)</a>
-      <a href="/solar-calculator-west-bengal" class="block px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-50">West Bengal (WBSEDCL)</a>
+      <a href="/solar-calculator-rajasthan/" class="block px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-50">Rajasthan (5.5 Sun Hours)</a>
+      <a href="/solar-calculator-delhi/" class="block px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-50">Delhi NCR (₹3/unit GBI)</a>
+      <a href="/solar-calculator-karnataka/" class="block px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-50">Karnataka (BESCOM)</a>
+      <a href="/solar-calculator-maharashtra/" class="block px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-50">Maharashtra (MSEDCL)</a>
+      <a href="/solar-calculator-gujarat/" class="block px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-50">Gujarat (Surya Gujarat)</a>
+      <a href="/solar-calculator-uttar-pradesh/" class="block px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-50">Uttar Pradesh (UPPCL)</a>
+      <a href="/solar-calculator-west-bengal/" class="block px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-50">West Bengal (WBSEDCL)</a>
     </div>
   </div>
 </header>

@@ -56,8 +56,8 @@ const orgSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
   "name": "Solar Calculator India",
-  "url": siteUrl,
-  "logo": `${siteUrl}/favicon.svg`,
+  "url": `${siteUrl}/`,
+  "logo": `${siteUrl}/og-image.png`,
   "contactPoint": {
     "@type": "ContactPoint",
     "email": "contact@solarcalculatorindia.com",
@@ -75,7 +75,7 @@ const breadcrumbSchema = isNotHome ? {
       "@type": "ListItem",
       "position": 1,
       "name": "Home",
-      "item": siteUrl
+      "item": `${siteUrl}/`
     },
     {
       "@type": "ListItem",

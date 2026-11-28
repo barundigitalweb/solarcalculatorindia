@@ -78,6 +78,12 @@ export default function SolarCalculator({
 
   // WhatsApp share generator
   const handleWhatsAppShare = () => {
+    if (typeof window !== 'undefined' && (window as any).dataLayer) {
+      (window as any).dataLayer.push({
+        event: 'solar_whatsapp_share',
+        system_size_kw: metrics.systemSizeKw
+      });
+    }
     const text = encodeURIComponent(
       `☀️ My Rooftop Solar Calculation (PM Surya Ghar 2026):\n\n` +
       `⚡ Recommended Size: ${metrics.systemSizeKw} kW\n` +
@@ -172,6 +178,14 @@ export default function SolarCalculator({
       doc.text('Generated via SolarCalculatorIndia.com - India\'s #1 Free Rooftop Solar & Subsidy Estimation Engine.', 14, 285);
       
       doc.save(`Solar-Feasibility-Report-${metrics.systemSizeKw}kW.pdf`);
+      if (typeof window !== 'undefined' && (window as any).dataLayer) {
+        (window as any).dataLayer.push({
+          event: 'solar_pdf_download',
+          system_size_kw: metrics.systemSizeKw,
+          state: currentState.name,
+          subsidy: metrics.totalSubsidy
+        });
+      }
       triggerCelebration();
     } catch (e) {
       console.error('Error generating PDF:', e);
@@ -229,6 +243,15 @@ export default function SolarCalculator({
     } catch (err) {
       console.warn('Lead dispatch failed or offline, stored in localStorage:', err);
     } finally {
+      if (typeof window !== 'undefined' && (window as any).dataLayer) {
+        (window as any).dataLayer.push({
+          event: 'solar_lead_submit',
+          system_size_kw: metrics.systemSizeKw,
+          city: leadForm.city.trim(),
+          state: currentState.name,
+          subsidy: metrics.totalSubsidy
+        });
+      }
       setIsSubmittingLead(false);
       setLeadSubmitted(true);
       triggerCelebration();

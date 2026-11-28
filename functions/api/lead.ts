@@ -3,6 +3,15 @@ interface Env {
   TELEGRAM_CHAT_ID?: string;
 }
 
+type PagesContext<T = Record<string, string | undefined>> = {
+  request: Request;
+  env: T;
+  params: Record<string, string | string[]>;
+  waitUntil: (promise: Promise<any>) => void;
+  next: (input?: Request | string, init?: RequestInit) => Promise<Response>;
+  data: Record<string, unknown>;
+};
+
 export const onRequestOptions = async () => {
   return new Response(null, {
     status: 204,
@@ -14,7 +23,7 @@ export const onRequestOptions = async () => {
   });
 };
 
-export const onRequestPost: PagesFunction<Env> = async (context) => {
+export const onRequestPost = async (context: PagesContext<Env>) => {
   const corsHeaders = {
     'Access-Control-Allow-Origin': '*',
     'Content-Type': 'application/json'
