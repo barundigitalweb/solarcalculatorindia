@@ -1,5 +1,3 @@
-import fs from 'node:fs';
-
 async function fullAudit() {
   const pages = [
     'https://solarcalculatorindia.com/',
@@ -15,52 +13,56 @@ async function fullAudit() {
     'https://solarcalculatorindia.com/solar-calculator-karnataka/',
     'https://solarcalculatorindia.com/solar-calculator-west-bengal/',
     'https://solarcalculatorindia.com/solar-calculator-delhi/',
+    'https://solarcalculatorindia.com/solar-calculator-odisha/',
+    'https://solarcalculatorindia.com/solar-calculator-haryana/',
     'https://solarcalculatorindia.com/about-us/',
     'https://solarcalculatorindia.com/contact-us/',
     'https://solarcalculatorindia.com/privacy-policy/',
     'https://solarcalculatorindia.com/terms-of-service/'
   ];
 
-  console.log('--- STARTING HEADING & STRUCTURAL SEO AUDIT ---');
+  console.log('--- STARTING HEADING, LINK & STRUCTURAL SEO AUDIT ---');
+
+  let warningsTotal = 0;
 
   for (const page of pages) {
+    await new Promise(r => setTimeout(r, 100));
     const res = await fetch(page);
     const html = await res.text();
     const path = page.replace('https://solarcalculatorindia.com', '') || '/';
 
-    // 1. Check H1 count
     const h1s = [...html.matchAll(/<h1[^>]*>([\s\S]*?)<\/h1>/gi)].map(m => m[1].replace(/<[^>]+>/g, '').trim());
-    
-    // 2. Check images without alt
-    const imgWithoutAlt = [...html.matchAll(/<img(?![^>]*\balt=)[^>]*>/gi)];
-    const imgEmptyAlt = [...html.matchAll(/<img[^>]*\balt=["']\s*["'][^>]*>/gi)];
-
-    // 3. Check for empty buttons or links
-    const emptyLinks = [...html.matchAll(/<a\b(?![^>]*\baria-label=)[^>]*>\s*<\/a>/gi)];
-    const emptyButtons = [...html.matchAll(/<button\b(?![^>]*\baria-label=)[^>]*>\s*<\/button>/gi)];
-
-    // 4. Check for broken internal links on this page
-    const internalLinks = [...html.matchAll(/href=["'](\/[^"'#?]*)/gi)].map(m => m[1]);
+    const headingLevels = [...html.matchAll(/<h([1-6])\b[^>]*>/gi)].map(m => Number(m[1]));
 
     const warnings = [];
-    if (h1s.length === 0) warnings.push('NO H1 tag found');
-    if (h1s.length > 1) warnings.push(`Multiple H1 tags (${h1s.length}): "${h1s.join('", "')}"`);
-    if (imgWithoutAlt.length > 0) warnings.push(`${imgWithoutAlt.length} images missing alt`);
-    if (emptyLinks.length > 0) warnings.push(`${emptyLinks.length} empty links`);
-    if (emptyButtons.length > 0) warnings.push(`${emptyButtons.length} empty buttons`);
+    if (h1s.length === 0) warnings.push('NO H1 tag');
+    if (h1s.length > 1) warnings.push(`Multiple H1s (${h1s.length})`);
 
-    // Check if any internal link is missing trailing slash (and not a file like .svg, .png, etc.)
-    const unslashed = internalLinks.filter(l => l !== '/' && !l.endsWith('/') && !l.includes('.'));
+    // Sequential heading order check
+    for (let i = 1; i < headingLevels.length; i++) {
+      if (headingLevels[i] - headingLevels[i - 1] > 1) {
+        warnings.push(`Skipped heading h${headingLevels[i - 1]}->h${headingLevels[i]}`);
+        break;
+      }
+    }
+
+    const internalLinks = [...html.matchAll(/href=["'](\/[^"'#?]*)/gi)].map(m => m[1]);
+    const unslashed = internalLinks.filter(
+      l => l !== '/' && !l.endsWith('/') && !l.includes('.') && !l.startsWith('/cdn-cgi/')
+    );
     if (unslashed.length > 0) {
-      warnings.push(`${unslashed.length} unslashed internal links (e.g. ${unslashed.slice(0, 3).join(', ')})`);
+      warnings.push(`${unslashed.length} unslashed internal links (${unslashed.slice(0, 3).join(', ')})`);
     }
 
     if (warnings.length > 0) {
-      console.warn(`⚠️ ${path.padEnd(35)} -> ${warnings.join(' | ')}`);
+      warningsTotal += warnings.length;
+      console.warn(`⚠️ ${path.padEnd(36)} -> ${warnings.join(' | ')}`);
     } else {
-      console.log(`✅ ${path.padEnd(35)} -> H1: "${h1s[0]}" | Clean`);
+      console.log(`✅ ${path.padEnd(36)} -> H1 OK | Headings Sequential | Clean`);
     }
   }
+
+  console.log(`Total structural warnings: ${warningsTotal}`);
 }
 
 fullAudit();

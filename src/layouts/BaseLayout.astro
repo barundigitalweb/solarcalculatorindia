@@ -10,22 +10,27 @@ interface Props {
   faqList?: Array<{ question: string; answer: string }>;
 }
 
+const siteUrl = 'https://solarcalculatorindia.com';
+const rawPathname = Astro.url.pathname || '/';
+const normalizedPathname =
+  rawPathname === '/' || rawPathname.endsWith('/') || rawPathname.includes('.')
+    ? rawPathname
+    : `${rawPathname}/`;
+
 const {
   title,
   description,
-  canonicalUrl = Astro.url.href,
+  canonicalUrl = `${siteUrl}${normalizedPathname}`,
   schemaType = 'WebApplication',
   faqList = []
 } = Astro.props;
-
-const siteUrl = 'https://solarcalculatorindia.com';
 
 // WebSite Schema for Google Site Name & Search Indexation
 const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   "name": "Solar Calculator India",
-  "url": siteUrl,
+  "url": `${siteUrl}/`,
   "description": "Calculate rooftop solar capacity, PM Surya Ghar subsidy (up to ₹78,000), and monthly electricity bill savings across all Indian states."
 };
 
@@ -145,13 +150,13 @@ const faqSchema = faqList.length > 0 ? {
       <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" />
     </noscript>
 
-    <!-- Google Tag Manager / Analytics (GTM-MCCTJNKT) -->
-    <script is:inline async src="https://www.googletagmanager.com/gtm.js?id=GTM-MCCTJNKT"></script>
-    <script is:inline>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-    </script>
+    <!-- Google Tag Manager (GTM-MCCTJNKT) -->
+    <script is:inline>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-MCCTJNKT');</script>
+    <!-- End Google Tag Manager -->
 
     <!-- Structured Data (JSON-LD) -->
     <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />

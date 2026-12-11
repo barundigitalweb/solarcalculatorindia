@@ -1,22 +1,23 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SolarCalculator from '../components/SolarCalculator';
+import FaqSection from '../components/FaqSection.astro';
 
-const title = "Solar Calculator Rajasthan 2026 - JVVNL & AVVNL Subsidy";
-const description = "Calculate rooftop solar cost and subsidy in Rajasthan. High solar radiation (5.5 sun hours), JVVNL and AVVNL net metering, and ₹78,000 central subsidy.";
+const title = "Solar Calculator Rajasthan 2026 - JVVNL, AVVNL & JdVVNL";
+const description = "Calculate rooftop solar price & subsidy in Rajasthan (Jaipur, Jodhpur, Udaipur, Kota). Check JVVNL, AVVNL, JdVVNL net metering, 5.5 sun hours & ₹78,000 subsidy.";
 
 const faqs = [
   {
-    question: "Why is Rajasthan the best state for rooftop solar in India?",
-    answer: "Rajasthan receives India's highest solar radiation with an outstanding average of 5.5 peak sunshine hours per day and over 325 clear sunny days annually. This results in the highest electricity generation per kilowatt installed anywhere in the country."
+    question: "Why is Rajasthan the highest-generating solar state in India?",
+    answer: "Rajasthan receives India's strongest solar radiation averaging 5.5 peak sun hours/day across 325+ clear sunny days a year. A 3 kW plant in Jaipur, Jodhpur, or Ajmer generates ~430+ units/month — up to 20% higher output than coastal or northern states."
   },
   {
-    question: "What is the solar panel subsidy in Jaipur, Jodhpur, and Udaipur?",
-    answer: "Residential consumers in Rajasthan under JVVNL, AVVNL, and JdVVNL are entitled to a Central Government cash subsidy of ₹30,000 for 1 kW, ₹60,000 for 2 kW, and a maximum of ₹78,000 for 3 kW and above through the national PM Surya Ghar portal."
+    question: "What is the solar panel subsidy under AVVNL, JVVNL, and JdVVNL?",
+    answer: "Domestic consumers across JVVNL (Jaipur), AVVNL (Ajmer/Udaipur), and JdVVNL (Jodhpur/Bikaner) receive ₹30,000 for 1 kW, ₹60,000 for 2 kW, and the maximum ₹78,000 DBT central subsidy for 3 kW and above under PM Surya Ghar."
   },
   {
-    question: "How long is the payback period for rooftop solar in Rajasthan?",
-    answer: "Due to exceptional solar irradiance and standard domestic tariffs of ₹7.80/unit, residential systems in Rajasthan achieve full capital breakeven in just 2.6 to 3.0 years, followed by 22+ years of virtually free solar power."
+    question: "How fast is the payback period for rooftop solar in Rajasthan?",
+    answer: "Combining 430+ monthly units generated per 3 kW with Rajasthan's domestic electricity tariff (~₹7.80/unit), net capital recovery takes just ~2.2 to 2.7 years, followed by over 22 years of near-zero electricity bills."
   }
 ];
 ---
@@ -25,33 +26,40 @@ const faqs = [
   <SolarCalculator 
     client:idle 
     initialStateId="rj"
-    pageTitle="Rajasthan Solar Rooftop Calculator (JVVNL, AVVNL & JdVVNL)"
-    pageSubtitle="Estimate rooftop solar generation, PM Surya Ghar subsidy, and power bill savings for Jaipur, Jodhpur, Kota, Bikaner, Udaipur, and all Rajasthan districts."
+    pageTitle="Rajasthan Solar Rooftop Calculator (JVVNL, AVVNL &amp; JdVVNL)"
+    pageSubtitle="Estimate highest-yield solar generation (5.5 sun hours), PM Surya Ghar ₹78,000 subsidy &amp; bill savings for Jaipur, Jodhpur, Ajmer, Udaipur &amp; Kota."
   />
 
-  <section class="max-w-5xl mx-auto px-4 py-12">
-    <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+  <section class="max-w-5xl mx-auto px-4 pb-12">
+    <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm mb-8">
       <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display mb-4">
-        Rajasthan: India's Solar Capital Advantage
+        Rajasthan Rooftop Solar Guide: JVVNL, AVVNL &amp; JdVVNL (2026)
       </h2>
       <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
-        With the highest solar radiation in India, Rajasthan provides the most favorable conditions for rooftop photovoltaic systems. Whether you are connected to <strong>Jaipur Vidyut Vitran Nigam (JVVNL)</strong>, <strong>Ajmer Vidyut Vitran Nigam (AVVNL)</strong>, or <strong>Jodhpur Vidyut Vitran Nigam (JdVVNL)</strong>, on-grid solar guarantees immense financial savings.
+        Home to the highest solar radiation in India, Rajasthan lets residential consumers under <strong>JVVNL (Jaipur)</strong>, <strong>AVVNL (Ajmer/Udaipur)</strong>, and <strong>JdVVNL (Jodhpur/Bikaner)</strong> wipe out heavy summer air-conditioner and cooler bills while recovering system cost faster than almost any other region.
       </p>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
         <div class="p-5 rounded-2xl bg-amber-50 border border-amber-200">
-          <h4 class="font-bold text-slate-900 text-base mb-2">☀️ 5.5 Peak Sun Hours / Day</h4>
+          <h3 class="font-bold text-slate-900 text-base mb-2">☀️ 5.5 Peak Sun Hours / Day</h3>
           <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            A 3 kW solar plant in Rajasthan generates upwards of 400 to 420 units per month, significantly outperforming installations in northern and coastal states.
+            Every 1 kW produces ~145 units/month (~435 units/month for a 3 kW plant), eliminating ₹3,200–₹3,500 monthly DISCOM bills cleanly.
           </p>
         </div>
         <div class="p-5 rounded-2xl bg-emerald-50 border border-emerald-200">
-          <h4 class="font-bold text-slate-900 text-base mb-2">⚡ Net-Metering Tariff Offset</h4>
+          <h3 class="font-bold text-slate-900 text-base mb-2">⚡ AVVNL, JVVNL &amp; JdVVNL Net Metering</h3>
           <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            With average higher-slab power tariffs touching ₹7.80 per unit, rooftop solar completely eliminates domestic summer electricity bills driven by air conditioners and desert coolers.
+            Seamless bi-directional metering directly adjusts daytime surplus solar power against night-time AC loads on your domestic electricity bill.
           </p>
         </div>
       </div>
+
+      <div class="pt-4 border-t border-slate-100 flex flex-wrap gap-3 text-xs font-semibold">
+        <a href="/3kw-solar-panel-cost-calculator/" class="text-emerald-700 bg-emerald-50 hover:bg-emerald-100 px-3 py-1.5 rounded-lg">3 kW Rajasthan Price &amp; Specs →</a>
+        <a href="/sbi-solar-loan-emi-calculator/" class="text-blue-700 bg-blue-50 hover:bg-blue-100 px-3 py-1.5 rounded-lg">Check SBI 6.0% Solar Loan EMI →</a>
+      </div>
     </div>
+
+    <FaqSection title="Rajasthan (JVVNL, AVVNL &amp; JdVVNL) Solar FAQs" faqs={faqs} />
   </section>
 </BaseLayout>

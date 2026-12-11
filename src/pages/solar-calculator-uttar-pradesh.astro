@@ -1,18 +1,23 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SolarCalculator from '../components/SolarCalculator';
+import FaqSection from '../components/FaqSection.astro';
 
-const title = "Solar Calculator Uttar Pradesh 2026 - UPPCL & UPNEDA Subsidy";
-const description = "Calculate rooftop solar cost in Uttar Pradesh. UPPCL net metering rules, Central ₹78,000 subsidy plus UP State Government ₹30,000 top-up subsidy.";
+const title = "Solar Calculator Uttar Pradesh 2026 - ₹1,08,000 Total Subsidy";
+const description = "Calculate UP rooftop solar price for 2 kW & 3 kW with UPPCL & UPNEDA. Get ₹78,000 Central + ₹30,000 UP State subsidy in Lucknow, Kanpur, Noida & Varanasi.";
 
 const faqs = [
   {
-    question: "Does Uttar Pradesh offer an additional state subsidy for solar?",
-    answer: "Yes! The Government of Uttar Pradesh through UPNEDA provides an additional state top-up subsidy of up to ₹30,000 (₹15,000 per kW up to 2 kW) in addition to the Central Government's ₹78,000 subsidy under PM Surya Ghar Yojana!"
+    question: "Does Uttar Pradesh give an extra ₹30,000 state subsidy over Central subsidy?",
+    answer: "Yes! Under the UP Solar Energy Policy, UPNEDA provides an extra ₹15,000 per kW state top-up subsidy up to 2 kW (maximum ₹30,000) directly in addition to the Central Government's PM Surya Ghar subsidy!"
   },
   {
-    question: "What is the total subsidy for a 3 kW solar plant in UP?",
-    answer: "In Uttar Pradesh, a 3 kW solar plant receives ₹78,000 Central Subsidy + ₹30,000 UP State Subsidy, bringing your total government assistance to an incredible ₹1,08,000!"
+    question: "What is the total subsidy and net cost for 2 kW & 3 kW solar in UP (Kanpur, Lucknow, Noida)?",
+    answer: "For a 2 kW solar plant in UP (₹1,10,000 cost), you get ₹60,000 Central + ₹30,000 UP State = ₹90,000 subsidy (net cost just ₹20,000!). For a 3 kW system (₹1,65,000 cost), you get ₹78,000 Central + ₹30,000 State = ₹1,08,000 combined subsidy (net cost only ₹57,000!)."
+  },
+  {
+    question: "Which UP DISCOMs support PM Surya Ghar net metering?",
+    answer: "All UPPCL utilities — PVVNL (Noida, Ghaziabad, Meerut), MVVNL (Lucknow, Ayodhya, Bareilly), DVVNL (Kanpur, Agra, Mathura), PuVVNL (Varanasi, Prayagraj, Gorakhpur), and KESCO (Kanpur city) support digital net metering."
   }
 ];
 ---
@@ -21,36 +26,66 @@ const faqs = [
   <SolarCalculator 
     client:idle 
     initialStateId="up"
-    pageTitle="Uttar Pradesh Solar Calculator (UPPCL & UPNEDA)"
-    pageSubtitle="Calculate Central Subsidy (₹78,000) + UP State Top-Up Subsidy (₹30,000) for Noida, Lucknow, Ghaziabad, Kanpur, Varanasi, and all UP districts."
+    pageTitle="Uttar Pradesh Solar Calculator (UPPCL, KESCO &amp; UPNEDA)"
+    pageSubtitle="Calculate Central Subsidy (₹78,000) + UP State Top-Up (₹30,000) = ₹1,08,000 Total Benefit for Noida, Lucknow, Kanpur, Agra &amp; Varanasi."
   />
 
-  <section class="max-w-5xl mx-auto px-4 py-12">
-    <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+  <section class="max-w-5xl mx-auto px-4 pb-12">
+    <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm mb-8">
       <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display mb-4">
-        Uttar Pradesh: India's Highest Subsidized Rooftop Solar State
+        Uttar Pradesh Solar Subsidy Breakdown: Central + UPNEDA (2026)
       </h2>
       <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
-        Under the UP Solar Energy Policy, the Uttar Pradesh New and Renewable Energy Development Agency (UPNEDA) and UPPCL provide the country's most generous combined subsidy package:
+        Uttar Pradesh offers one of India's lowest net installation costs under the combined <strong>PM Surya Ghar</strong> and <strong>UPNEDA State Subsidy Policy</strong> across UPPCL Urban (PVVNL, MVVNL, DVVNL, PuVVNL), KESCO (Kanpur), NPCL (Greater Noida), and Rural LMV-1 connections.
       </p>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div class="p-5 rounded-2xl bg-emerald-50 border border-emerald-200">
-          <div class="text-xs font-bold text-emerald-800 uppercase">Central Govt. Subsidy</div>
-          <div class="text-2xl font-bold text-emerald-700 mt-1 mb-1">Up to ₹78,000</div>
-          <p class="text-xs text-slate-600">PM Surya Ghar Central Financial Assistance directly via DBT.</p>
-        </div>
-        <div class="p-5 rounded-2xl bg-amber-50 border border-amber-200">
-          <div class="text-xs font-bold text-amber-800 uppercase">UP State Top-Up Subsidy</div>
-          <div class="text-2xl font-bold text-amber-700 mt-1 mb-1">Up to ₹30,000 Extra</div>
-          <p class="text-xs text-slate-600">State grant credited by UPNEDA for residential homes.</p>
-        </div>
-        <div class="p-5 rounded-2xl bg-blue-50 border border-blue-200">
-          <div class="text-xs font-bold text-blue-800 uppercase">Combined Total Benefit</div>
-          <div class="text-2xl font-bold text-blue-900 mt-1 mb-1">₹1,08,000 Max!</div>
-          <p class="text-xs text-slate-600">Covers over 65% of the total system cost!</p>
-        </div>
+      <div class="overflow-x-auto mb-6">
+        <table class="w-full text-left text-xs sm:text-sm border-collapse">
+          <thead>
+            <tr class="bg-slate-100 text-slate-800">
+              <th class="p-3 font-bold">Capacity</th>
+              <th class="p-3 font-bold">Benchmark Price</th>
+              <th class="p-3 font-bold">Central CFA</th>
+              <th class="p-3 font-bold">UP State (UPNEDA)</th>
+              <th class="p-3 font-bold text-emerald-700">Total Subsidy</th>
+              <th class="p-3 font-bold text-slate-900">Net Cost in UP</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 text-slate-700">
+            <tr>
+              <td class="p-3 font-semibold"><a href="/1kw-solar-panel-cost-calculator/" class="underline hover:text-emerald-700">1 kW Solar</a></td>
+              <td class="p-3">₹55,000</td>
+              <td class="p-3">₹30,000</td>
+              <td class="p-3 text-amber-700 font-semibold">₹15,000</td>
+              <td class="p-3 font-bold text-emerald-600">₹45,000</td>
+              <td class="p-3 font-bold">₹10,000</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-semibold"><a href="/2kw-solar-panel-cost-calculator/" class="underline hover:text-emerald-700">2 kW Solar</a></td>
+              <td class="p-3">₹1,10,000</td>
+              <td class="p-3">₹60,000</td>
+              <td class="p-3 text-amber-700 font-semibold">₹30,000</td>
+              <td class="p-3 font-bold text-emerald-600">₹90,000</td>
+              <td class="p-3 font-bold">₹20,000</td>
+            </tr>
+            <tr class="bg-emerald-50/70 font-semibold">
+              <td class="p-3 text-emerald-950"><a href="/3kw-solar-panel-cost-calculator/" class="underline">3 kW Solar</a></td>
+              <td class="p-3">₹1,65,000</td>
+              <td class="p-3">₹78,000</td>
+              <td class="p-3 text-amber-700 font-bold">₹30,000 (Cap)</td>
+              <td class="p-3 font-bold text-emerald-700">₹1,08,000 Max</td>
+              <td class="p-3 font-bold text-emerald-950">₹57,000 Only!</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pt-4 border-t border-slate-100 flex flex-wrap gap-3 text-xs font-semibold">
+        <a href="/sbi-solar-loan-emi-calculator/" class="text-blue-700 bg-blue-50 hover:bg-blue-100 px-3 py-1.5 rounded-lg">Calculate UP Solar Loan EMI →</a>
+        <a href="/pm-surya-ghar-subsidy-calculator/" class="text-emerald-700 bg-emerald-50 hover:bg-emerald-100 px-3 py-1.5 rounded-lg">Check Full UP Eligibility &amp; Rules →</a>
       </div>
     </div>
+
+    <FaqSection title="Uttar Pradesh (UPPCL &amp; UPNEDA) Solar Subsidy FAQs" faqs={faqs} />
   </section>
 </BaseLayout>

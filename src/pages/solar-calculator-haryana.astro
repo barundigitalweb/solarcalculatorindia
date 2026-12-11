@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SolarCalculator from '../components/SolarCalculator';
+import FaqSection from '../components/FaqSection.astro';
+
+const title = "Solar Calculator Haryana 2026 - DHBVN, UHBVN & HAREDA Subsidy";
+const description = "Calculate 3 kW solar panel price in Haryana with subsidy (Gurugram, Faridabad, Panipat, Hisar). Check DHBVN & UHBVN net metering, ₹78,000 CFA & PPP state top-up.";
+
+const faqs = [
+  {
+    question: "What is the price of a 3 kW solar system in Haryana with subsidy?",
+    answer: "A standard 3 kW on-grid solar plant in Gurugram, Faridabad, Ambala, or Hisar costs roughly ₹1,55,000 to ₹1,65,000. Deducting the ₹78,000 PM Surya Ghar Central subsidy lowers your net cost to ₹77,000 to ₹87,000."
+  },
+  {
+    question: "Does Haryana provide extra state subsidy under Antyodaya / PPP?",
+    answer: "Yes! Eligible families verified via Parivar Pehchan Patra (PPP) with annual income up to ₹1.80 Lakh receive an additional ₹25,000/kW state subsidy up to 2 kW (max ₹50,000 extra), while families earning ₹1.80L–₹3L qualify for ₹10,000/kW extra up to 2 kW."
+  },
+  {
+    question: "How to apply for net metering in DHBVN and UHBVN?",
+    answer: "Register on pmsuryaghar.gov.in using your DHBVN (South Haryana) or UHBVN (North Haryana) consumer account number. After feasibility approval and installation by an empanelled HAREDA vendor, the DISCOM installs your bi-directional net meter."
+  }
+];
+---
+
+<BaseLayout title={title} description={description} faqList={faqs}>
+  <SolarCalculator 
+    client:idle 
+    initialStateId="hr"
+    initialCapacity={3}
+    pageTitle="Haryana Solar Rooftop Calculator (DHBVN, UHBVN &amp; HAREDA)"
+    pageSubtitle="Estimate PM Surya Ghar ₹78,000 subsidy, Haryana PPP state assistance &amp; net metering savings across Gurugram, Faridabad, Panipat, Rohtak &amp; Hisar."
+  />
+
+  <section class="max-w-5xl mx-auto px-4 pb-12">
+    <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm mb-8">
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display mb-4">
+        Haryana Rooftop Solar Cost, Subsidy &amp; DISCOM Rules (2026)
+      </h2>
+      <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
+        Averaging <strong>4.7 peak sunshine hours/day</strong> and residential tariffs around ₹7.00/unit, Haryana homeowners under <strong>DHBVN</strong> (Gurugram, Faridabad, Hisar, Bhiwani) and <strong>UHBVN</strong> (Panchkula, Ambala, Panipat, Karnal, Rohtak) cut summer cooling bills drastically with rooftop solar.
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+        <div class="p-5 rounded-2xl bg-emerald-50 border border-emerald-200">
+          <h3 class="font-bold text-slate-900 text-base mb-2">🏛️ ₹78,000 Central + Haryana State Top-Up</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Every residential consumer gets ₹30k (1 kW), ₹60k (2 kW), or ₹78k (3 kW+) Central DBT subsidy. Antyodaya families (PPP income ≤ ₹1.8L) receive up to ₹50,000 additional Haryana state support.
+          </p>
+        </div>
+        <div class="p-5 rounded-2xl bg-amber-50 border border-amber-200">
+          <h3 class="font-bold text-slate-900 text-base mb-2">⚡ Fast DHBVN &amp; UHBVN Net Metering</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            A 3 kW setup generates ~370 units/month, paying back net capital in ~2.8–3.2 years — or finance easily at 6.0% under <a href="/sbi-solar-loan-emi-calculator/" class="underline font-semibold text-amber-900">SBI Surya Ghar Loan</a>.
+          </p>
+        </div>
+      </div>
+
+      <div class="pt-4 border-t border-slate-100 flex flex-wrap gap-3 text-xs font-semibold">
+        <a href="/3kw-solar-panel-cost-calculator/" class="text-emerald-700 bg-emerald-50 hover:bg-emerald-100 px-3 py-1.5 rounded-lg">3 kW Haryana Cost Details →</a>
+        <a href="/sbi-solar-loan-emi-calculator/" class="text-blue-700 bg-blue-50 hover:bg-blue-100 px-3 py-1.5 rounded-lg">Calculate Haryana Solar EMI →</a>
+      </div>
+    </div>
+
+    <FaqSection title="Haryana (DHBVN, UHBVN &amp; HAREDA) Solar FAQs" faqs={faqs} />
+  </section>
+</BaseLayout>

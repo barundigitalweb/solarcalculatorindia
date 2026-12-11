@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SolarCalculator from '../components/SolarCalculator';
+import FaqSection from '../components/FaqSection.astro';
 
 const title = "Solar Calculator India 2026 - PM Surya Ghar Subsidy Estimator";
 const description = "Free Solar Rooftop Calculator for India. Calculate solar capacity (kW), PM Surya Ghar subsidy (up to ₹78,000), monthly savings, and 5-year SBI solar loan EMI.";
@@ -107,7 +108,7 @@ const faqs = [
             1
           </div>
           <div>
-            <h4 class="font-bold text-slate-900 text-base mb-1">National Portal Registration</h4>
+            <h3 class="font-bold text-slate-900 text-base mb-1">National Portal Registration</h3>
             <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
               Visit <a href="https://pmsuryaghar.gov.in" target="_blank" rel="noopener noreferrer" class="text-emerald-600 underline font-medium">pmsuryaghar.gov.in</a>, select your State and Electricity Distribution Company (DISCOM), and enter your Consumer Account Number along with your registered mobile.
             </p>
@@ -119,7 +120,7 @@ const faqs = [
             2
           </div>
           <div>
-            <h4 class="font-bold text-slate-900 text-base mb-1">DISCOM Feasibility Approval</h4>
+            <h3 class="font-bold text-slate-900 text-base mb-1">DISCOM Feasibility Approval</h3>
             <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
               Apply online for technical feasibility approval. Your local DISCOM verifies whether your sanctioned electrical load and local transformer capacity can accommodate the proposed solar capacity.
             </p>
@@ -131,7 +132,7 @@ const faqs = [
             3
           </div>
           <div>
-            <h4 class="font-bold text-slate-900 text-base mb-1">Installation by Registered Vendor</h4>
+            <h3 class="font-bold text-slate-900 text-base mb-1">Installation by Registered Vendor</h3>
             <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
               Upon feasibility approval, select an MNRE-registered certified solar vendor from the portal directory. The vendor installs domestic content requirement (DCR) compliant ALMM solar panels and grid-tie inverters.
             </p>
@@ -143,7 +144,7 @@ const faqs = [
             4
           </div>
           <div>
-            <h4 class="font-bold text-slate-900 text-base mb-1">Net Metering & Direct DBT Subsidy</h4>
+            <h3 class="font-bold text-slate-900 text-base mb-1">Net Metering &amp; Direct DBT Subsidy</h3>
             <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
               The DISCOM inspects the plant and installs a bi-directional Net Meter. Submit bank account details and cancelled cheque on the portal to receive the central subsidy credited to your bank account within 30 days!
             </p>
@@ -166,7 +167,7 @@ const faqs = [
         
         <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
           <div class="text-xs font-bold uppercase tracking-wider text-emerald-700 mb-2">Recommended for Cities</div>
-          <h4 class="text-lg font-bold text-slate-900 mb-2">On-Grid (Grid-Tied) Solar</h4>
+          <h3 class="text-lg font-bold text-slate-900 mb-2">On-Grid (Grid-Tied) Solar</h3>
           <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
             Connected directly to your DISCOM grid via a bi-directional net meter. No expensive batteries required. Lowest cost and qualifies for full PM Surya Ghar subsidies!
           </p>
@@ -180,7 +181,7 @@ const faqs = [
 
         <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
           <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-2">For Frequent Power Cuts</div>
-          <h4 class="text-lg font-bold text-slate-900 mb-2">Hybrid Solar System</h4>
+          <h3 class="text-lg font-bold text-slate-900 mb-2">Hybrid Solar System</h3>
           <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
             Combines the benefits of on-grid net metering with lithium-ion or lead-acid battery backup. Provides uninterrupted power during blackouts while still exporting surplus solar power.
           </p>
@@ -194,7 +195,7 @@ const faqs = [
 
         <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
           <div class="text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">For Remote / Rural Areas</div>
-          <h4 class="text-lg font-bold text-slate-900 mb-2">Off-Grid Solar System</h4>
+          <h3 class="text-lg font-bold text-slate-900 mb-2">Off-Grid Solar System</h3>
           <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
             Completely independent from the electrical grid. Charges deep-cycle battery banks during daylight to run household appliances at night. Ideal for farmhouses and remote off-grid locations.
           </p>
@@ -210,22 +211,25 @@ const faqs = [
     </div>
 
     <!-- FAQ Accordion Section -->
-    <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm">
-      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display mb-6">
-        Frequently Asked Questions (FAQs) on Solar Subsidy in India
-      </h2>
+    <FaqSection
+      title="Frequently Asked Questions (FAQs) on Solar Subsidy in India"
+      faqs={faqs}
+    />
 
-      <div class="divide-y divide-slate-200">
-        {faqs.map((faq, index) => (
-          <div class="py-4">
-            <h3 class="text-base sm:text-lg font-bold text-slate-900 mb-2">
-              {faq.question}
-            </h3>
-            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              {faq.answer}
-            </p>
-          </div>
-        ))}
+    <!-- Popular System & State Calculators Hub -->
+    <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm mt-8">
+      <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 font-display mb-4">
+        Explore Capacity, Loan EMI &amp; State DISCOM Calculators
+      </h2>
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 text-xs sm:text-sm font-semibold">
+        <a href="/1kw-solar-panel-cost-calculator/" class="p-3 rounded-xl bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 border border-slate-200 transition-colors">1 kW Cost Calculator</a>
+        <a href="/2kw-solar-panel-cost-calculator/" class="p-3 rounded-xl bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 border border-slate-200 transition-colors">2 kW Cost Calculator</a>
+        <a href="/3kw-solar-panel-cost-calculator/" class="p-3 rounded-xl bg-emerald-50/70 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 transition-colors">3 kW System (₹78k)</a>
+        <a href="/sbi-solar-loan-emi-calculator/" class="p-3 rounded-xl bg-blue-50/70 hover:bg-blue-100 text-blue-800 border border-blue-200 transition-colors">SBI Loan EMI Tool</a>
+        <a href="/solar-calculator-maharashtra/" class="p-3 rounded-xl bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 border border-slate-200 transition-colors">Maharashtra (MSEDCL)</a>
+        <a href="/solar-calculator-gujarat/" class="p-3 rounded-xl bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 border border-slate-200 transition-colors">Gujarat (MGVCL/PGVCL)</a>
+        <a href="/solar-calculator-odisha/" class="p-3 rounded-xl bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 border border-slate-200 transition-colors">Odisha (OREDA)</a>
+        <a href="/solar-calculator-haryana/" class="p-3 rounded-xl bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 border border-slate-200 transition-colors">Haryana (DHBVN/UHBVN)</a>
       </div>
     </div>
 

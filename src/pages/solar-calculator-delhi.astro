@@ -1,22 +1,23 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SolarCalculator from '../components/SolarCalculator';
+import FaqSection from '../components/FaqSection.astro';
 
 const title = "Solar Calculator Delhi 2026 - BSES, TPDDL & Solar Policy GBI";
-const description = "Calculate rooftop solar cost and subsidy in Delhi NCR. ₹78,000 PM Surya Ghar subsidy plus ₹3/unit Delhi Solar Policy GBI. BSES and TPDDL net metering.";
+const description = "Calculate rooftop solar cost and subsidy in Delhi NCR. Check ₹78,000 PM Surya Ghar subsidy, Delhi State support, 5-year ₹3/unit GBI & BSES/TPDDL net metering.";
 
 const faqs = [
   {
-    question: "What is the Generation Based Incentive (GBI) in Delhi?",
-    answer: "Under the Delhi Solar Policy 2024, the Delhi Government provides a Generation Based Incentive (GBI) of ₹3.00 per unit for residential rooftop solar for 3 years, directly credited on top of the Central PM Surya Ghar subsidy of up to ₹78,000!"
+    question: "What is the Generation Based Incentive (GBI) and state subsidy in Delhi?",
+    answer: "Under the Delhi Solar Energy Policy, residential rooftop systems up to 3 kW qualify for a Generation Based Incentive (GBI) of ₹3.00 per unit for 5 years from commissioning (and ₹2/unit for >3 kW to 10 kW), while updated state policy frameworks also provide state capital subsidy support up to ₹78,000 alongside the ₹78,000 PM Surya Ghar Central subsidy."
   },
   {
-    question: "Can apartment owners and flats in Delhi install solar?",
-    answer: "Yes! Delhi's solar policy allows Virtual Net Metering (VNM) and Group Net Metering (GNM). This permits Resident Welfare Associations (RWAs) and apartment owners to install community solar panels on common terrace space and share energy credits across multiple individual electricity meters."
+    question: "Can apartment owners and flats in Delhi install rooftop solar?",
+    answer: "Yes! Delhi supports Virtual Net Metering (VNM) and Group Net Metering (GNM), enabling Resident Welfare Associations (RWAs) and flat owners to install community solar arrays on common terraces and share bill credits across multiple BSES or TPDDL meters."
   },
   {
-    question: "How do BSES and Tata Power (TPDDL) net meters work?",
-    answer: "BSES and TPDDL replace your standard electric meter with a smart bi-directional net meter. Any solar units produced during peak day hours that you do not consume are exported to the grid, earning you bill credits that offset night-time consumption."
+    question: "How do BSES Rajdhani, BSES Yamuna, and Tata Power (TPDDL) net meters work?",
+    answer: "Your DISCOM replaces your regular electric meter with a smart bi-directional net meter. Daytime surplus solar units exported to the grid automatically earn energy credits that offset your evening and night electricity bill."
   }
 ];
 ---
@@ -25,33 +26,40 @@ const faqs = [
   <SolarCalculator 
     client:idle 
     initialStateId="dl"
-    pageTitle="Delhi Solar Rooftop Calculator (BSES, TPDDL & Delhi Policy)"
-    pageSubtitle="Estimate solar generation, PM Surya Ghar Central subsidy, and ₹3/unit GBI incentive for Delhi, Noida, Gurgaon, Faridabad, and Ghaziabad."
+    pageTitle="Delhi Solar Rooftop Calculator (BSES, TPDDL &amp; Delhi Policy)"
+    pageSubtitle="Estimate solar generation, ₹78,000 PM Surya Ghar Central subsidy, and Delhi Solar Policy incentives for Delhi, Dwarka, Rohini, Noida, and Gurgaon."
   />
 
-  <section class="max-w-5xl mx-auto px-4 py-12">
-    <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+  <section class="max-w-5xl mx-auto px-4 pb-12">
+    <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm mb-8">
       <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display mb-4">
-        Delhi Solar Policy 2024 & PM Surya Ghar Synergy
+        Delhi Solar Policy &amp; PM Surya Ghar Benefits (2026)
       </h2>
       <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
-        Delhi offers one of the most progressive rooftop solar frameworks in the country. Combining the Central Government's <strong>PM Surya Ghar DBT subsidy (up to ₹78,000)</strong> with the Delhi Government's <strong>₹3/unit Generation Based Incentive (GBI)</strong>, capital breakeven is achieved in under 2.5 years.
+        Delhi homeowners benefit from the Central Government's <strong>PM Surya Ghar DBT subsidy (₹30,000 for 1 kW, ₹60,000 for 2 kW, ₹78,000 for 3 kW+)</strong> combined with progressive state rooftop policy incentives across BSES Rajdhani (BRPL), BSES Yamuna (BYPL), TPDDL, and NDMC zones.
       </p>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
         <div class="p-5 rounded-2xl bg-amber-50 border border-amber-200">
-          <h4 class="font-bold text-slate-900 text-base mb-2">🎁 ₹3.00 / Unit GBI State Top-Up</h4>
+          <h3 class="font-bold text-slate-900 text-base mb-2">🎁 5-Year GBI &amp; Delhi State Subsidy Support</h3>
           <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Every unit generated by your rooftop solar plant earns ₹3/unit monthly cash incentives for 3 years, drastically reducing your payback timeline.
+            Residential installations qualify for Delhi's ₹3/unit Generation Based Incentive (for 5 years up to 3 kW) or updated state capital subsidy brackets (up to ₹26,000/kW, max ₹78,000 per portal norms), cutting capital payback to under 2.5 years.
           </p>
         </div>
         <div class="p-5 rounded-2xl bg-emerald-50 border border-emerald-200">
-          <h4 class="font-bold text-slate-900 text-base mb-2">🏢 Virtual & Group Net Metering</h4>
+          <h3 class="font-bold text-slate-900 text-base mb-2">🏢 Virtual &amp; Group Net Metering</h3>
           <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Apartment dwellers and multi-storey societies in BSES Rajdhani, BSES Yamuna, and TPDDL zones can collectively utilize rooftop space and allocate green credits.
+            Multi-storey society residents and RWA flats under BRPL, BYPL, and TPDDL can pool shared terrace space to earn individual monthly electricity bill credits.
           </p>
         </div>
       </div>
+
+      <div class="pt-4 border-t border-slate-100 flex flex-wrap gap-3 text-xs font-semibold">
+        <a href="/3kw-solar-panel-cost-calculator/" class="text-emerald-700 bg-emerald-50 hover:bg-emerald-100 px-3 py-1.5 rounded-lg">3 kW Solar Price in Delhi →</a>
+        <a href="/sbi-solar-loan-emi-calculator/" class="text-blue-700 bg-blue-50 hover:bg-blue-100 px-3 py-1.5 rounded-lg">SBI Surya Ghar Loan EMI →</a>
+      </div>
     </div>
+
+    <FaqSection title="Delhi Solar Subsidy &amp; BSES / TPDDL Net Metering FAQs" faqs={faqs} />
   </section>
 </BaseLayout>

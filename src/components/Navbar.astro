@@ -10,7 +10,7 @@ const currentPath = rawPath.endsWith('/') ? rawPath : `${rawPath}/`;
       <!-- Brand Logo -->
       <a href="/" class="flex items-center gap-2.5 group">
         <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-amber-500 to-emerald-600 flex items-center justify-center text-white shadow-md shadow-amber-500/20 group-hover:scale-105 transition-transform">
-          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
             <path d="M12 2v2"></path>
             <path d="M12 20v2"></path>
@@ -33,7 +33,7 @@ const currentPath = rawPath.endsWith('/') ? rawPath : `${rawPath}/`;
       </a>
 
       <!-- Desktop Nav -->
-      <nav class="hidden lg:flex items-center gap-1 xl:gap-2">
+      <nav class="hidden lg:flex items-center gap-1 xl:gap-2" aria-label="Main Navigation">
         <a 
           href="/" 
           class={`px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors ${currentPath === '/' ? 'text-emerald-700 bg-emerald-50' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'}`}
@@ -56,43 +56,54 @@ const currentPath = rawPath.endsWith('/') ? rawPath : `${rawPath}/`;
           href="/sbi-solar-loan-emi-calculator/" 
           class={`px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors ${currentPath === '/sbi-solar-loan-emi-calculator/' ? 'text-emerald-700 bg-emerald-50' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'}`}
         >
-          Solar Loan EMI
+          SBI Loan EMI
         </a>
 
-        <!-- State Dropdown Trigger / Links -->
-        <div class="relative group py-2">
+        <!-- Accessible State Dropdown (Hover, Focus-Within & Click) -->
+        <div id="state-dropdown-wrapper" class="relative group py-2">
           <button 
+            id="state-dropdown-btn"
             type="button"
             aria-haspopup="true"
             aria-expanded="false"
-            class="flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50"
+            aria-controls="state-dropdown-menu"
+            class="flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50 cursor-pointer"
           >
             <span>State DISCOMs</span>
             <svg class="w-3.5 h-3.5 text-slate-400 group-hover:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
             </svg>
           </button>
-          <div class="absolute right-0 top-full mt-1 w-56 bg-white rounded-2xl shadow-xl border border-slate-200 p-2 hidden group-hover:block animate-in fade-in zoom-in-95 duration-150">
+          <div 
+            id="state-dropdown-menu"
+            class="absolute right-0 top-full mt-1 w-64 bg-white rounded-2xl shadow-xl border border-slate-200 p-2 hidden group-hover:block group-focus-within:block"
+          >
             <a href="/solar-calculator-rajasthan/" class="block px-3 py-2 rounded-xl text-xs font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700">
-              Rajasthan (5.5 Sun Hours) ☀️
+              Rajasthan (JVVNL / AVVNL) ☀️
             </a>
             <a href="/solar-calculator-delhi/" class="block px-3 py-2 rounded-xl text-xs font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700">
-              Delhi NCR (₹3/unit GBI) ⚡
+              Delhi NCR (BSES / TPDDL) ⚡
             </a>
             <a href="/solar-calculator-karnataka/" class="block px-3 py-2 rounded-xl text-xs font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700">
               Karnataka (BESCOM) 🏢
             </a>
             <a href="/solar-calculator-maharashtra/" class="block px-3 py-2 rounded-xl text-xs font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700">
-              Maharashtra (MSEDCL)
+              Maharashtra (MSEDCL / Mumbai)
             </a>
             <a href="/solar-calculator-gujarat/" class="block px-3 py-2 rounded-xl text-xs font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700">
-              Gujarat (Surya Gujarat)
+              Gujarat (PGVCL / MGVCL / UGVCL)
             </a>
             <a href="/solar-calculator-uttar-pradesh/" class="block px-3 py-2 rounded-xl text-xs font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700">
               Uttar Pradesh (UPPCL & UPNEDA)
             </a>
             <a href="/solar-calculator-west-bengal/" class="block px-3 py-2 rounded-xl text-xs font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700">
               West Bengal (WBSEDCL & CESC)
+            </a>
+            <a href="/solar-calculator-odisha/" class="block px-3 py-2 rounded-xl text-xs font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700">
+              Odisha (OREDA & TPCODL) 🆕
+            </a>
+            <a href="/solar-calculator-haryana/" class="block px-3 py-2 rounded-xl text-xs font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700">
+              Haryana (DHBVN & UHBVN) 🆕
             </a>
           </div>
         </div>
@@ -105,7 +116,7 @@ const currentPath = rawPath.endsWith('/') ? rawPath : `${rawPath}/`;
           class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-sm transition-all"
         >
           <span>Calculate Subsidy</span>
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
           </svg>
         </a>
@@ -146,17 +157,19 @@ const currentPath = rawPath.endsWith('/') ? rawPath : `${rawPath}/`;
       3 kW Solar System (₹78k Subsidy)
     </a>
     <a href="/sbi-solar-loan-emi-calculator/" class="block px-3 py-2 rounded-xl text-sm font-semibold text-slate-800 hover:bg-emerald-50 hover:text-emerald-700">
-      SBI Solar Loan EMI (@ 7%)
+      SBI Solar Loan EMI (6%–8.15%)
     </a>
     <div class="pt-2 border-t border-slate-100">
       <span class="text-xs font-bold text-slate-500 uppercase tracking-wider px-3 block mb-1">State DISCOM Portals</span>
-      <a href="/solar-calculator-rajasthan/" class="block px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-50">Rajasthan (5.5 Sun Hours)</a>
-      <a href="/solar-calculator-delhi/" class="block px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-50">Delhi NCR (₹3/unit GBI)</a>
+      <a href="/solar-calculator-rajasthan/" class="block px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-50">Rajasthan (JVVNL / AVVNL)</a>
+      <a href="/solar-calculator-delhi/" class="block px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-50">Delhi NCR (BSES / TPDDL)</a>
       <a href="/solar-calculator-karnataka/" class="block px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-50">Karnataka (BESCOM)</a>
       <a href="/solar-calculator-maharashtra/" class="block px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-50">Maharashtra (MSEDCL)</a>
-      <a href="/solar-calculator-gujarat/" class="block px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-50">Gujarat (Surya Gujarat)</a>
-      <a href="/solar-calculator-uttar-pradesh/" class="block px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-50">Uttar Pradesh (UPPCL)</a>
-      <a href="/solar-calculator-west-bengal/" class="block px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-50">West Bengal (WBSEDCL)</a>
+      <a href="/solar-calculator-gujarat/" class="block px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-50">Gujarat (PGVCL / MGVCL)</a>
+      <a href="/solar-calculator-uttar-pradesh/" class="block px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-50">Uttar Pradesh (UPPCL / UPNEDA)</a>
+      <a href="/solar-calculator-west-bengal/" class="block px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-50">West Bengal (WBSEDCL / CESC)</a>
+      <a href="/solar-calculator-odisha/" class="block px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-50">Odisha (OREDA & TPCODL)</a>
+      <a href="/solar-calculator-haryana/" class="block px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-50">Haryana (DHBVN & UHBVN)</a>
     </div>
   </div>
 </header>
@@ -168,6 +181,29 @@ const currentPath = rawPath.endsWith('/') ? rawPath : `${rawPath}/`;
     menuBtn.addEventListener('click', () => {
       const isHidden = menu.classList.toggle('hidden');
       menuBtn.setAttribute('aria-expanded', (!isHidden).toString());
+    });
+  }
+
+  const ddBtn = document.getElementById('state-dropdown-btn');
+  const ddMenu = document.getElementById('state-dropdown-menu');
+  const ddWrapper = document.getElementById('state-dropdown-wrapper');
+  if (ddBtn && ddMenu && ddWrapper) {
+    ddBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = ddMenu.classList.toggle('!block');
+      ddBtn.setAttribute('aria-expanded', isOpen.toString());
+    });
+    document.addEventListener('click', (e) => {
+      if (!ddWrapper.contains(e.target as Node)) {
+        ddMenu.classList.remove('!block');
+        ddBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        ddMenu.classList.remove('!block');
+        ddBtn.setAttribute('aria-expanded', 'false');
+      }
     });
   }
 </script>

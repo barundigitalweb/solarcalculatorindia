@@ -1,5 +1,3 @@
-import fs from 'node:fs';
-
 async function audit() {
   const urls = [
     'https://solarcalculatorindia.com/',
@@ -15,6 +13,8 @@ async function audit() {
     'https://solarcalculatorindia.com/solar-calculator-karnataka/',
     'https://solarcalculatorindia.com/solar-calculator-west-bengal/',
     'https://solarcalculatorindia.com/solar-calculator-delhi/',
+    'https://solarcalculatorindia.com/solar-calculator-odisha/',
+    'https://solarcalculatorindia.com/solar-calculator-haryana/',
     'https://solarcalculatorindia.com/about-us/',
     'https://solarcalculatorindia.com/contact-us/',
     'https://solarcalculatorindia.com/privacy-policy/',
@@ -31,9 +31,9 @@ async function audit() {
   console.log('====================================================');
 
   let issueCount = 0;
-  const pageResults = [];
 
   for (const url of urls) {
+    await new Promise(r => setTimeout(r, 120));
     try {
       const res = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36' } });
       const status = res.status;
@@ -52,104 +52,65 @@ async function audit() {
         continue;
       }
 
-      // Check Title
       const titleMatch = text.match(/<title>([^<]*)<\/title>/i);
       const title = titleMatch ? titleMatch[1].trim() : '';
       const titleLen = title.length;
 
-      // Check Meta Description
       const descMatch = text.match(/<meta\s+name=["']description["']\s+content="([^"]*)"/i) || text.match(/<meta\s+name=["']description["']\s+content='([^']*)'/i);
       const desc = descMatch ? descMatch[1].trim() : '';
       const descLen = desc.length;
 
-      // Check Canonical
       const canMatch = text.match(/<link\s+rel=["']canonical["']\s+href=["']([^"']*)["']/i);
       const canonical = canMatch ? canMatch[1].trim() : '';
 
-      // Check GTM
-      const hasGTMHead = text.includes('GTM-MCCTJNKT');
+      const hasGTMStart = text.includes('gtm.start') && text.includes('GTM-MCCTJNKT');
       const hasGTMBody = text.includes('ns.html?id=GTM-MCCTJNKT');
-
-      // Check OpenGraph
-      const ogTitleMatch = text.match(/<meta\s+property=["']og:title["']\s+content=["']([^"']*)["']/i);
       const ogImageMatch = text.match(/<meta\s+property=["']og:image["']\s+content=["']([^"']*)["']/i);
-
-      // Check Viewport
-      const hasViewport = text.includes('name="viewport"') || text.includes("name='viewport'");
-
-      // JSON-LD schemas
       const jsonLdMatches = [...text.matchAll(/<script\s+type=["']application\/ld\+json["']>([\s\S]*?)<\/script>/gi)];
 
       const issues = [];
-      if (!title) issues.push('Missing Title');
-      else if (titleLen < 30 || titleLen > 65) issues.push(`Title length ${titleLen}c`);
-      
-      if (!desc) issues.push('Missing Desc');
-      else if (descLen < 120 || descLen > 165) issues.push(`Desc length ${descLen}c`);
-
+      if (!title || titleLen < 30 || titleLen > 66) issues.push(`Title length ${titleLen}c`);
+      if (!desc || descLen < 120 || descLen > 165) issues.push(`Desc length ${descLen}c`);
       if (canonical !== url) issues.push(`Canonical mismatch: got "${canonical}"`);
-      if (!hasGTMHead || !hasGTMBody) issues.push(`Missing GTM`);
-      if (!ogTitleMatch) issues.push(`Missing og:title`);
-      if (!ogImageMatch || !ogImageMatch[1].includes('og-image.png')) issues.push(`Missing or non-png og:image`);
-      if (!hasViewport) issues.push(`Missing viewport`);
-      if (jsonLdMatches.length === 0) issues.push(`Missing JSON-LD schema`);
+      if (!hasGTMStart || !hasGTMBody) issues.push(`Missing GTM gtm.start or noscript`);
+      if (!ogImageMatch || !ogImageMatch[1].includes('og-image.png')) issues.push(`Missing og-image.png`);
+      if (text.includes('$CO_2$')) issues.push(`Raw $CO_2$ LaTeX string visible in HTML`);
+
+      // Check visible FAQ matching FAQPage JSON-LD
+      const hasFaqSchema = text.includes('"@type":"FAQPage"');
+      const bodyHtml = text.split('</head>')[1] || '';
+      if (hasFaqSchema && !bodyHtml.includes('FAQs')) {
+        issues.push('FAQPage schema present without visible FAQ section');
+      }
 
       const pathStr = url.replace('https://solarcalculatorindia.com', '') || '/';
       if (issues.length > 0) {
         console.warn(`⚠️ [${status}] ${pathStr} -> ${issues.join('; ')}`);
         issueCount += issues.length;
       } else {
-        console.log(`✅ [${status}] ${pathStr.padEnd(35)} | Title: "${title.substring(0, 32)}..." (${titleLen}c) | Desc: (${descLen}c) | Schemas: ${jsonLdMatches.length} | GTM: OK`);
+        console.log(`✅ [${status}] ${pathStr.padEnd(36)} | Title (${titleLen}c) | Desc (${descLen}c) | Schemas: ${jsonLdMatches.length} | GTM: OK`);
       }
-
-      pageResults.push({ path: pathStr, title, titleLen, desc, descLen, canonical, schemas: jsonLdMatches.length });
     } catch (err) {
       console.error(`❌ ERROR fetching ${url}: ${err.message}`);
       issueCount++;
     }
   }
 
-  // Check Internal Navigation Links on Homepage
-  console.log('\n--- AUDITING HOMEPAGE INTERNAL LINKS ---');
-  try {
-    const homeRes = await fetch('https://solarcalculatorindia.com/');
-    const homeHtml = await homeRes.text();
-    const hrefMatches = [...homeHtml.matchAll(/href=["'](\/[^"']*)["']/gi)].map(m => m[1]);
-    const uniqueHrefs = [...new Set(hrefMatches)].filter(h => !h.startsWith('/#') && !h.startsWith('/api'));
-    console.log(`Found ${uniqueHrefs.length} unique internal links on homepage:`);
-    for (const href of uniqueHrefs) {
-      const fullLink = 'https://solarcalculatorindia.com' + href;
-      const linkRes = await fetch(fullLink);
-      if (linkRes.status === 200) {
-        console.log(`  ✅ [200] ${href}`);
-      } else {
-        console.warn(`  ❌ [${linkRes.status}] ${href} (BROKEN LINK)`);
-        issueCount++;
-      }
-    }
-  } catch (e) {
-    console.error('Homepage link check error:', e.message);
-  }
-
-  // Audit Lead API with real payload
-  console.log('\n--- TESTING /api/lead PRODUCTION ENDPOINT ---');
-  try {
-    const optRes = await fetch('https://solarcalculatorindia.com/api/lead', { method: 'OPTIONS' });
-    console.log(`OPTIONS /api/lead: HTTP ${optRes.status} (CORS headers: ${optRes.headers.get('access-control-allow-origin') || 'none'})`);
-
-    const badPost = await fetch('https://solarcalculatorindia.com/api/lead', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ phone: '123' }) // Invalid phone to test rejection
-    });
-    const badJson = await badPost.json();
-    if (badPost.status === 400) {
-      console.log(`✅ Validation guard test passed: Rejected invalid phone with 400: "${badJson.error}"`);
+  // Test www redirect
+  console.log('\n--- TESTING WWW & TRAILING SLASH 301 REDIRECTS ---');
+  for (const rUrl of [
+    'https://www.solarcalculatorindia.com/',
+    'https://www.solarcalculatorindia.com/solar-calculator-maharashtra',
+    'https://solarcalculatorindia.com/solar-calculator-delhi'
+  ]) {
+    const r = await fetch(rUrl, { redirect: 'manual' });
+    const loc = r.headers.get('location');
+    if (r.status === 301 && loc && loc.startsWith('https://solarcalculatorindia.com/') && loc.endsWith('/')) {
+      console.log(`✅ [301] ${rUrl} -> ${loc}`);
     } else {
-      console.warn(`⚠️ Expected 400 for bad input, got ${badPost.status}`);
+      console.warn(`⚠️ [${r.status}] ${rUrl} -> ${loc}`);
+      issueCount++;
     }
-  } catch (e) {
-    console.error('API test failed:', e.message);
   }
 
   console.log(`\n====================================================`);

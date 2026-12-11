@@ -1,22 +1,23 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SolarCalculator from '../components/SolarCalculator';
+import FaqSection from '../components/FaqSection.astro';
 
-const title = "1 kW Solar Panel Price with Subsidy (2026) | Cost & Savings";
-const description = "Calculate 1 kW solar panel price in India with ₹30,000 PM Surya Ghar subsidy. See installation cost, 100 sq ft roof area, daily units, and savings.";
+const title = "1 kW Solar Panel Price & Subsidy 2026: ₹20k Net After ₹30k";
+const description = "1 kW solar panel price in India is ₹50,000–₹55,000. Get ₹30,000 PM Surya Ghar subsidy (net cost ₹20,000–₹25,000). Check roof area, daily units & EMI.";
 
 const faqs = [
   {
-    question: "How much is the subsidy for a 1 kW solar system?",
-    answer: "Under the PM Surya Ghar: Muft Bijli Yojana, a flat subsidy of ₹30,000 is provided for a 1 kW residential solar plant."
+    question: "How much is the subsidy for a 1 kW solar system in 2026?",
+    answer: "Under the PM Surya Ghar: Muft Bijli Yojana, a flat Central Government subsidy of ₹30,000 is credited directly to your bank account for a 1 kW residential grid-tied solar system."
   },
   {
-    question: "What is the net cost of a 1 kW solar setup?",
-    answer: "A standard 1 kW on-grid setup costs around ₹50,000 to ₹55,000. After the ₹30,000 government subsidy, your net cost is only ₹20,000 to ₹25,000."
+    question: "What is the net cost of a 1 kW solar setup after subsidy?",
+    answer: "A complete 1 kW turnkey setup costs ₹50,000 to ₹55,000. After subtracting the ₹30,000 government subsidy, your net cost is only ₹20,000 to ₹25,000."
   },
   {
-    question: "How much electricity does a 1 kW solar system produce?",
-    answer: "A 1 kW solar panel system produces about 4 to 4.5 units of electricity per day, or approximately 120 to 135 units every month."
+    question: "How much electricity and savings does a 1 kW solar panel generate?",
+    answer: "A 1 kW solar panel produces ~4 units per day (120 to 135 units per month), saving ₹800 to ₹1,100 monthly on your electricity bill — ideal for fans, LED lights, a refrigerator, and TV."
   }
 ];
 ---
@@ -25,36 +26,43 @@ const faqs = [
   <SolarCalculator 
     client:idle 
     initialCapacity={1}
-    pageTitle="1 kW Solar Panel Price & Subsidy Calculator (2026)"
-    pageSubtitle="Ideal for small 1BHK/2BHK households with monthly electricity bills under ₹1,200. Eligible for ₹30,000 central subsidy."
+    pageTitle="1 kW Solar Panel Price &amp; ₹30,000 Subsidy Calculator (2026)"
+    pageSubtitle="Compact starter system for 1BHK homes with monthly electricity bills under ₹1,200. Recovers cost in just ~2.3 years."
   />
 
-  <section class="max-w-5xl mx-auto px-4 py-12">
-    <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+  <section class="max-w-5xl mx-auto px-4 pb-12">
+    <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm mb-8">
       <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display mb-4">
-        1 kW Solar System: The Ideal Starter Solar Plant
+        1 kW Solar System: Cost, Generation &amp; Subsidy Summary
       </h2>
       <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
-        A 1 kW solar system is compact, affordable, and requires only <strong>~100 square feet of roof space</strong>. It is designed for households with modest electrical loads such as ceiling fans, LED lights, a refrigerator, and a television.
+        A <strong>1 kW rooftop solar system</strong> uses just two 540W–550W Mono PERC panels covering <strong>~95 to 100 sq. ft. of roof space</strong>. It is the lowest-cost entry into solar power for households consuming 100–140 units per month.
       </p>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
         <div class="p-5 rounded-2xl bg-emerald-50 border border-emerald-200">
           <div class="text-xs font-bold text-emerald-800 uppercase">Turnkey Benchmark Cost</div>
           <div class="text-2xl font-bold text-slate-900 mt-1 mb-1">₹50,000 – ₹55,000</div>
-          <p class="text-xs text-slate-600">Includes panels, inverter, structure & wiring.</p>
+          <p class="text-xs text-slate-600">Includes panels, 1 kW inverter, structure, wiring &amp; net metering.</p>
         </div>
         <div class="p-5 rounded-2xl bg-amber-50 border border-amber-200">
           <div class="text-xs font-bold text-amber-800 uppercase">Govt. DBT Subsidy</div>
           <div class="text-2xl font-bold text-amber-600 mt-1 mb-1">₹30,000 Flat</div>
-          <p class="text-xs text-slate-600">Directly credited to your bank account.</p>
+          <p class="text-xs text-slate-600">Directly credited via PM Surya Ghar portal.</p>
         </div>
         <div class="p-5 rounded-2xl bg-blue-50 border border-blue-200">
           <div class="text-xs font-bold text-blue-800 uppercase">Net Cost to You</div>
           <div class="text-2xl font-bold text-blue-800 mt-1 mb-1">₹20,000 – ₹25,000</div>
-          <p class="text-xs text-slate-600">Recovers full capital cost in ~2.5 years!</p>
+          <p class="text-xs text-slate-600">Pays back in ~2.3 years; SBI 5-Yr post-subsidy EMI is ~₹377/mo.</p>
         </div>
       </div>
+
+      <div class="pt-4 border-t border-slate-100 flex flex-wrap gap-3 text-xs font-semibold">
+        <a href="/2kw-solar-panel-cost-calculator/" class="text-emerald-700 bg-emerald-50 hover:bg-emerald-100 px-3 py-1.5 rounded-lg">Compare 2 kW System (₹60k Subsidy) →</a>
+        <a href="/sbi-solar-loan-emi-calculator/" class="text-blue-700 bg-blue-50 hover:bg-blue-100 px-3 py-1.5 rounded-lg">Calculate SBI Loan EMI →</a>
+      </div>
     </div>
+
+    <FaqSection title="1 kW Solar Panel Cost &amp; Subsidy FAQs" faqs={faqs} />
   </section>
 </BaseLayout>

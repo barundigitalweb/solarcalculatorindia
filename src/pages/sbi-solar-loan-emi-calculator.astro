@@ -1,22 +1,31 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SolarCalculator from '../components/SolarCalculator';
+import FaqSection from '../components/FaqSection.astro';
 
-const title = "SBI Solar Loan EMI Calculator (@ 7.0%) - PM Surya Ghar";
-const description = "Calculate SBI Solar Rooftop Loan EMI for PM Surya Ghar. Check 7.0% repo rate, zero collateral, 5-year repayment schedule, and bank loan eligibility.";
+const title = "SBI Solar Loan EMI Calculator 2026 | PM Surya Ghar @ 6%–8.15%";
+const description = "Calculate SBI Surya Ghar solar loan EMI for 1kW–10kW. Check 6.00% & 8.15% rates, 10% margin money, 10-year tenure, repayment schedule & subsidy adjustment.";
 
 const faqs = [
   {
-    question: "What is the interest rate for SBI Surya Ghar Solar Loan?",
-    answer: "State Bank of India (SBI) offers solar rooftop loans under PM Surya Ghar Yojana at a special repo-linked interest rate of 7.0% per annum (Repo Rate + 0.50%) for systems up to 3 kW."
+    question: "What is the current interest rate for SBI Surya Ghar Solar Loan?",
+    answer: "For loans up to ₹2 Lakh (systems up to 3 kW), State Bank of India (SBI) offers a concessional EBLR-linked rate of approximately 6.00% p.a. For installations above 3 kW requiring ₹2 Lakh to ₹6 Lakh loans, SBI charges approximately 8.15% p.a."
   },
   {
-    question: "Is collateral or mortgage required for a 3 kW solar loan?",
-    answer: "No! For residential solar systems up to 3 kW, SBI and Canara Bank provide 100% collateral-free loans without any property hypothecation. Only basic KYC and electricity bill are required."
+    question: "How much margin money is required and is collateral needed?",
+    answer: "SBI requires a minimum 10% homeowner margin money (down payment) and finances up to 90% of the total system cost. Loans up to ₹2 Lakh (<=3 kW) require zero property collateral or mortgage, with zero processing fee."
   },
   {
-    question: "Is the solar loan EMI less than the monthly electricity bill savings?",
-    answer: "Yes! For a standard 3 kW system, the 5-year monthly loan EMI is approximately ₹2,020 per month. However, the solar panels generate electricity worth ₹2,700 to ₹3,200 per month, meaning your net bill is immediately negative (pure cash surplus) from Day 1!"
+    question: "What is the 5-year and 10-year monthly EMI for a 3 kW solar system?",
+    answer: "For a 3 kW plant priced at ₹1,65,000 (10% margin ₹16,500, initial bank loan ₹1,48,500 @ 6.0% p.a.), the initial 5-year EMI is ₹2,871/mo. Once your ₹78,000 PM Surya Ghar subsidy is credited and adjusted with zero prepayment penalty, the net loan drops to ₹70,500 — reducing your 5-year EMI to ₹1,363/mo (or ₹783/mo on a 10-year tenure), far below your ~₹2,700 monthly electricity savings!"
+  },
+  {
+    question: "Does SBI provide a moratorium period and solar plant insurance?",
+    answer: "Yes, SBI offers a 6-month initial moratorium period while your rooftop system and DISCOM net meter are commissioned. While SBI charges zero processing fee, optional solar panel asset insurance may apply for larger installations above 3 kW — confirm exact terms via JanSamarth or your SBI branch."
+  },
+  {
+    question: "Can I prepay the loan when the PM Surya Ghar subsidy arrives?",
+    answer: "Yes! When the ₹30,000 to ₹78,000 Central Government subsidy is credited via DBT, you can prepay it directly toward your SBI solar loan principal with zero foreclosure or prepayment charges."
   }
 ];
 ---
@@ -24,83 +33,110 @@ const faqs = [
 <BaseLayout title={title} description={description} faqList={faqs}>
   <SolarCalculator 
     client:idle 
-    pageTitle="SBI & Bank Solar Loan EMI Calculator (7.0% Interest Scheme)"
-    pageSubtitle="Calculate your monthly loan repayment for rooftop solar. Zero collateral required for systems up to 3 kW under PM Surya Ghar."
+    showLoanCalculator={true}
+    pageTitle="SBI &amp; Bank Solar Loan EMI Calculator (6.00% – 8.15% Scheme)"
+    pageSubtitle="Calculate monthly EMI, 10% margin money, 3–10 year repayment schedule, and post-subsidy net savings under the SBI Surya Ghar loan scheme."
   />
 
-  <section class="max-w-5xl mx-auto px-4 py-12">
+  <section class="max-w-5xl mx-auto px-4 pb-12">
     <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm mb-8">
       <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display mb-4">
-        PM Surya Ghar Collateral-Free Bank Financing Scheme (2026)
+        SBI Surya Ghar Collateral-Free Solar Loan Guidelines (2026)
       </h2>
       <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
-        To ensure that zero Indian families are excluded due to upfront capital constraints, the Ministry of Finance partnered with major public sector banks (SBI, Canara Bank, PNB, Bank of Baroda) to launch a specialized collateral-free green loan facility:
+        Through the JanSamarth National Portal, <strong>State Bank of India (SBI)</strong> and major public sector banks finance up to <strong>90% of residential rooftop solar costs</strong> so homeowners can switch to clean power without heavy upfront spending:
       </p>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-        <div class="p-5 rounded-2xl bg-emerald-50 border border-emerald-200">
-          <div class="text-xs font-bold text-emerald-800 uppercase">Concessional Interest</div>
-          <div class="text-3xl font-bold text-emerald-700 mt-1 mb-1">7.0% p.a.</div>
-          <p class="text-xs text-slate-600">Repo Rate + 0.50% markup. Lowest interest rate in Indian retail banking.</p>
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+        <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+          <div class="text-xs font-bold text-emerald-800 uppercase">Loans Up to ₹2 Lakh</div>
+          <div class="text-2xl font-bold text-emerald-700 mt-1 mb-1">6.00% p.a.</div>
+          <p class="text-xs text-slate-600">Covers 1 kW to 3 kW residential plants. 0% collateral &amp; nil processing fee.</p>
         </div>
 
-        <div class="p-5 rounded-2xl bg-blue-50 border border-blue-200">
-          <div class="text-xs font-bold text-blue-800 uppercase">Zero Collateral</div>
-          <div class="text-3xl font-bold text-blue-800 mt-1 mb-1">Up to 3 kW</div>
-          <p class="text-xs text-slate-600">No home mortgage or asset security needed. Simple digital sanction.</p>
+        <div class="p-4 rounded-2xl bg-blue-50 border border-blue-200">
+          <div class="text-xs font-bold text-blue-800 uppercase">Loans ₹2L to ₹6 Lakh</div>
+          <div class="text-2xl font-bold text-blue-800 mt-1 mb-1">8.15% p.a.</div>
+          <p class="text-xs text-slate-600">Covers larger 3.5 kW to 10 kW home systems with EBLR-linked floating interest.</p>
         </div>
 
-        <div class="p-5 rounded-2xl bg-amber-50 border border-amber-200">
-          <div class="text-xs font-bold text-amber-800 uppercase">Flexible Tenure</div>
-          <div class="text-3xl font-bold text-amber-700 mt-1 mb-1">Up to 7 Years</div>
-          <p class="text-xs text-slate-600">Standard 5-year or 7-year monthly EMI schedule with zero prepayment penalty.</p>
+        <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200">
+          <div class="text-xs font-bold text-amber-800 uppercase">Margin Money</div>
+          <div class="text-2xl font-bold text-amber-700 mt-1 mb-1">Min 10%</div>
+          <p class="text-xs text-slate-600">Homeowner pays 10% upfront; bank finances 90% of project cost.</p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200">
+          <div class="text-xs font-bold text-indigo-800 uppercase">Repayment Tenure</div>
+          <div class="text-2xl font-bold text-indigo-800 mt-1 mb-1">Up to 10 Yrs</div>
+          <p class="text-xs text-slate-600">Up to 120 months plus a 6-month installation moratorium period.</p>
         </div>
       </div>
 
-      <h3 class="text-xl font-bold text-slate-900 mb-4">Sample 5-Year Loan Repayment vs Monthly Savings</h3>
+      <h3 class="text-xl font-bold text-slate-900 mb-4">SBI Solar Loan EMI &amp; Post-Subsidy Repayment Chart (90% Bank Finance)</h3>
       <div class="overflow-x-auto">
         <table class="w-full text-left text-xs sm:text-sm border-collapse">
           <thead>
             <tr class="bg-slate-100 text-slate-800">
-              <th class="p-3 font-bold">System Size</th>
+              <th class="p-3 font-bold">Capacity</th>
               <th class="p-3 font-bold">Total Cost</th>
-              <th class="p-3 font-bold text-emerald-700">Govt. Subsidy</th>
-              <th class="p-3 font-bold">Loan Amount (Net)</th>
-              <th class="p-3 font-bold">5-Yr Monthly EMI (@ 7%)</th>
+              <th class="p-3 font-bold">10% Margin</th>
+              <th class="p-3 font-bold text-emerald-700">DBT Subsidy</th>
+              <th class="p-3 font-bold">Net Loan Balance</th>
+              <th class="p-3 font-bold">5-Yr Post-Subsidy EMI</th>
               <th class="p-3 font-bold text-emerald-700">Monthly Bill Saved</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-200 text-slate-700">
             <tr>
-              <td class="p-3 font-semibold text-slate-900">1 kW System</td>
+              <td class="p-3 font-semibold text-slate-900">1 kW (@ 6.0%)</td>
               <td class="p-3">₹55,000</td>
+              <td class="p-3">₹5,500</td>
               <td class="p-3 text-emerald-600 font-bold">₹30,000</td>
-              <td class="p-3">₹25,000</td>
-              <td class="p-3 font-semibold">~₹495 / mo</td>
-              <td class="p-3 font-bold text-emerald-600">~₹900 / mo (Net Profit!)</td>
+              <td class="p-3">₹19,500</td>
+              <td class="p-3 font-semibold">₹377 / mo</td>
+              <td class="p-3 font-bold text-emerald-600">~₹900 / mo (Cash Surplus)</td>
             </tr>
             <tr>
-              <td class="p-3 font-semibold text-slate-900">2 kW System</td>
+              <td class="p-3 font-semibold text-slate-900">2 kW (@ 6.0%)</td>
               <td class="p-3">₹1,10,000</td>
+              <td class="p-3">₹11,000</td>
               <td class="p-3 text-emerald-600 font-bold">₹60,000</td>
-              <td class="p-3">₹50,000</td>
-              <td class="p-3 font-semibold">~₹990 / mo</td>
-              <td class="p-3 font-bold text-emerald-600">~₹1,800 / mo (Net Profit!)</td>
+              <td class="p-3">₹39,000</td>
+              <td class="p-3 font-semibold">₹754 / mo</td>
+              <td class="p-3 font-bold text-emerald-600">~₹1,800 / mo (Cash Surplus)</td>
             </tr>
             <tr class="bg-emerald-50/70 font-semibold">
-              <td class="p-3 text-emerald-950">3 kW System</td>
+              <td class="p-3 text-emerald-950">3 kW (@ 6.0%)</td>
               <td class="p-3 text-emerald-900">₹1,65,000</td>
+              <td class="p-3 text-emerald-900">₹16,500</td>
               <td class="p-3 text-emerald-700 font-bold">₹78,000</td>
-              <td class="p-3 text-emerald-950">₹87,000</td>
-              <td class="p-3 text-slate-900 font-bold">~₹1,720 / mo</td>
-              <td class="p-3 font-bold text-emerald-700">~₹2,700 / mo (₹1,000+ Profit!)</td>
+              <td class="p-3 text-emerald-950">₹70,500</td>
+              <td class="p-3 text-slate-900 font-bold">₹1,363 / mo <span class="text-[11px] font-normal text-slate-600">(10-Yr: ₹783)</span></td>
+              <td class="p-3 font-bold text-emerald-700">~₹2,700 / mo (+₹1,337 Profit!)</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-semibold text-slate-900">5 kW (@ 8.15%)</td>
+              <td class="p-3">₹2,60,000</td>
+              <td class="p-3">₹26,000</td>
+              <td class="p-3 text-emerald-600 font-bold">₹78,000</td>
+              <td class="p-3">₹1,56,000</td>
+              <td class="p-3 font-semibold">₹3,174 / mo <span class="text-[11px] font-normal text-slate-600">(10-Yr: ₹1,905)</span></td>
+              <td class="p-3 font-bold text-emerald-600">~₹4,500 / mo (Net Profit!)</td>
             </tr>
           </tbody>
         </table>
       </div>
       <p class="text-xs text-slate-500 mt-3">
-        * As demonstrated above, your monthly solar energy generation savings exceed your bank EMI from Month 1, creating an instant positive cashflow!
+        * Initial EMI before DBT subsidy disbursement (approx. 30–45 days post-commissioning) is ₹2,871/mo for 3 kW @ 6.0% for 5 years. Once your ₹78,000 subsidy arrives and is prepaid into your loan account, your remaining EMI drops to ₹1,363/mo!
       </p>
+
+      <div class="mt-6 pt-5 border-t border-slate-100 flex flex-wrap gap-3 text-xs font-semibold">
+        <a href="/3kw-solar-panel-cost-calculator/" class="text-emerald-700 bg-emerald-50 hover:bg-emerald-100 px-3 py-1.5 rounded-lg">View 3 kW Complete Cost Breakdown →</a>
+        <a href="/pm-surya-ghar-subsidy-calculator/" class="text-emerald-700 bg-emerald-50 hover:bg-emerald-100 px-3 py-1.5 rounded-lg">Check PM Surya Ghar Subsidy Rules →</a>
+      </div>
     </div>
+
+    <FaqSection title="SBI Solar Loan FAQs (Rates, Margin Money &amp; Insurance)" faqs={faqs} />
   </section>
 </BaseLayout>

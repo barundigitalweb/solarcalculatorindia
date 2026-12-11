@@ -1,18 +1,23 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SolarCalculator from '../components/SolarCalculator';
+import FaqSection from '../components/FaqSection.astro';
 
-const title = "Solar Calculator Maharashtra 2026 - MSEDCL Subsidy Guide";
-const description = "Calculate rooftop solar cost and PM Surya Ghar subsidy in Maharashtra. MSEDCL, Tata Power, Adani Mumbai high slab tariffs and under 3-year payback.";
+const title = "Solar Calculator Maharashtra 2026 - MSEDCL & Pune/Mumbai Cost";
+const description = "Calculate rooftop solar price in Maharashtra (Pune, Mumbai, Nagpur) with ₹78,000 PM Surya Ghar subsidy. Compare MSEDCL, Tata Power & Adani high-slab payback.";
 
 const faqs = [
   {
-    question: "Why is solar payback fastest in Maharashtra?",
-    answer: "Maharashtra has some of the highest residential electricity slab tariffs in India (reaching ₹12 to ₹14 per unit for consumption above 300 units). As a result, solar savings in Mumbai and Pune are significantly higher, reducing the payback period to under 3 years!"
+    question: "What is a 3 kW solar panel price in Pune and Maharashtra with subsidy?",
+    answer: "A standard 3 kW on-grid solar plant in Pune, Nagpur, Nashik, or Mumbai costs around ₹1,55,000 to ₹1,70,000. After the ₹78,000 PM Surya Ghar central subsidy, your net out-of-pocket investment is ₹77,000 to ₹92,000."
   },
   {
-    question: "How much subsidy is available for MSEDCL consumers?",
-    answer: "Under PM Surya Ghar Yojana, all residential consumers of MSEDCL (Mahavitaran), Tata Power, and Adani Electricity Mumbai receive up to ₹78,000 direct central subsidy for a 3 kW system."
+    question: "Why is solar payback fastest in Maharashtra?",
+    answer: "Maharashtra has among India's steepest residential electricity slab tariffs (reaching ₹9 to ₹14/unit for higher consumption under MSEDCL, Tata Power, and Adani Electricity). High tariff savings help homeowners recover their net investment in just 2.2 to 2.9 years."
+  },
+  {
+    question: "How does MSEDCL (Mahavitaran) net metering application work?",
+    answer: "Once you register on pmsuryaghar.gov.in and select MSEDCL as your DISCOM, technical feasibility is approved online. After vendor installation, Mahavitaran installs a bi-directional smart net meter and credits surplus solar exports to your future bills."
   }
 ];
 ---
@@ -21,33 +26,77 @@ const faqs = [
   <SolarCalculator 
     client:idle 
     initialStateId="mh"
-    pageTitle="Maharashtra Solar Rooftop Calculator (MSEDCL & Mumbai)"
-    pageSubtitle="Check your PM Surya Ghar subsidy, net metering electricity bill savings, and fastest payback period for Pune, Mumbai, Nagpur, Nashik, and all Maharashtra cities."
+    pageTitle="Maharashtra Solar Rooftop Calculator (MSEDCL, Pune &amp; Mumbai)"
+    pageSubtitle="Estimate PM Surya Ghar ₹78,000 subsidy, MSEDCL net-metering savings, and under 3-year payback for Pune, Mumbai, Thane, Nagpur &amp; Nashik."
   />
 
-  <section class="max-w-5xl mx-auto px-4 py-12">
-    <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+  <section class="max-w-5xl mx-auto px-4 pb-12">
+    <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm mb-8">
       <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display mb-4">
-        Rooftop Solar in Maharashtra: Mahavitaran (MSEDCL) & Mumbai Guidelines
+        Rooftop Solar Price, Subsidy &amp; Payback in Maharashtra (2026)
       </h2>
       <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
-        With an average of <strong>4.8 peak sun hours per day</strong> and steep progressive slab tariffs, Maharashtra is the most lucrative state in India for residential rooftop solar investment.
+        Receiving <strong>4.8 peak sun hours per day</strong> combined with steep residential electricity slab rates, Maharashtra delivers India's fastest solar return on investment across <strong>MSEDCL (Mahavitaran)</strong>, <strong>Tata Power Mumbai</strong>, <strong>Adani Electricity</strong>, and <strong>BEST</strong> grids.
       </p>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="overflow-x-auto mb-6">
+        <table class="w-full text-left text-xs sm:text-sm border-collapse">
+          <thead>
+            <tr class="bg-slate-100 text-slate-800">
+              <th class="p-3 font-bold">System Capacity</th>
+              <th class="p-3 font-bold">Benchmark Price (MH)</th>
+              <th class="p-3 font-bold text-emerald-700">Central Subsidy</th>
+              <th class="p-3 font-bold">Net Cost (Pune/MSEDCL)</th>
+              <th class="p-3 font-bold">Est. Monthly Savings</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 text-slate-700">
+            <tr>
+              <td class="p-3 font-semibold"><a href="/1kw-solar-panel-cost-calculator/" class="underline hover:text-emerald-700">1 kW System</a></td>
+              <td class="p-3">₹55,000</td>
+              <td class="p-3 font-bold text-emerald-600">₹30,000</td>
+              <td class="p-3 font-semibold">₹25,000</td>
+              <td class="p-3">₹1,100 – ₹1,400 / mo</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-semibold"><a href="/2kw-solar-panel-cost-calculator/" class="underline hover:text-emerald-700">2 kW System</a></td>
+              <td class="p-3">₹1,10,000</td>
+              <td class="p-3 font-bold text-emerald-600">₹60,000</td>
+              <td class="p-3 font-semibold">₹50,000</td>
+              <td class="p-3">₹2,200 – ₹2,800 / mo</td>
+            </tr>
+            <tr class="bg-emerald-50/70 font-semibold">
+              <td class="p-3"><a href="/3kw-solar-panel-cost-calculator/" class="underline text-emerald-900">3 kW System (Popular)</a></td>
+              <td class="p-3">₹1,65,000</td>
+              <td class="p-3 font-bold text-emerald-700">₹78,000</td>
+              <td class="p-3 font-bold text-emerald-950">₹87,000</td>
+              <td class="p-3 text-emerald-800">₹3,300 – ₹4,200 / mo</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
         <div class="p-5 rounded-2xl bg-emerald-50 border border-emerald-200">
-          <h4 class="font-bold text-slate-900 text-base mb-2">⚡ Mahavitaran (MSEDCL) Net Metering</h4>
+          <h3 class="font-bold text-slate-900 text-base mb-2">⚡ Mahavitaran (MSEDCL) Net Metering</h3>
           <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            MSEDCL processes net-metering applications digitally via its portal. Consumers can offset peak daytime usage and bank surplus units for nighttime consumption.
+            Available across Pune, Pimpri-Chinchwad, Nagpur, Nashik, Aurangabad, and Thane. MSEDCL processes digital rooftop net-metering approvals aligned directly with PM Surya Ghar DBT payouts.
           </p>
         </div>
-        <div class="p-5 rounded-2xl bg-emerald-50 border border-emerald-200">
-          <h4 class="font-bold text-slate-900 text-base mb-2">🏢 Mumbai High-Tariff Advantage</h4>
+        <div class="p-5 rounded-2xl bg-amber-50 border border-amber-200">
+          <h3 class="font-bold text-slate-900 text-base mb-2">🏢 Mumbai High-Slab Savings</h3>
           <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Tata Power and Adani Electricity consumers in Mumbai save the highest per unit generated due to higher municipal power purchase costs and slab tariffs.
+            Choose "Maharashtra (Mumbai - Tata/Adani)" in the selector above to model ₹11+/unit slab savings and calculate your 2.2-year breakeven.
           </p>
         </div>
       </div>
+
+      <div class="pt-4 border-t border-slate-100 flex flex-wrap gap-3 text-xs font-semibold">
+        <a href="/3kw-solar-panel-cost-calculator/" class="text-emerald-700 bg-emerald-50 hover:bg-emerald-100 px-3 py-1.5 rounded-lg">3 kW Price &amp; Specs →</a>
+        <a href="/sbi-solar-loan-emi-calculator/" class="text-blue-700 bg-blue-50 hover:bg-blue-100 px-3 py-1.5 rounded-lg">Calculate Maharashtra Solar Loan EMI →</a>
+      </div>
     </div>
+
+    <FaqSection title="Maharashtra &amp; MSEDCL Rooftop Solar FAQs" faqs={faqs} />
   </section>
 </BaseLayout>

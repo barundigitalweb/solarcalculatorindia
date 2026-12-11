@@ -1,22 +1,23 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SolarCalculator from '../components/SolarCalculator';
+import FaqSection from '../components/FaqSection.astro';
 
-const title = "Solar Calculator Karnataka 2026 - BESCOM Rooftop Subsidy";
-const description = "Calculate rooftop solar cost in Karnataka. BESCOM and MESCOM net metering guidelines, high tariff savings (₹8.10/unit), and ₹78,000 PM Surya Ghar subsidy.";
+const title = "Solar Calculator Karnataka 2026 - BESCOM Bengaluru Subsidy";
+const description = "Calculate rooftop solar price in Bengaluru & Karnataka for 2 kW & 3 kW plants. Check BESCOM, MESCOM, HESCOM net metering, ₹8.10/unit savings & ₹78,000 subsidy.";
 
 const faqs = [
   {
-    question: "How much does a rooftop solar plant save on BESCOM electricity bills?",
-    answer: "With Karnataka's average domestic electricity tariff at approximately ₹8.10 per unit, a standard 3 kW system generating ~360 units per month delivers over ₹2,900 in monthly power bill savings, or upwards of ₹35,000 annually."
+    question: "What is the price of a 2 kW and 3 kW solar system in Bengaluru (BESCOM)?",
+    answer: "A 2 kW on-grid solar plant costs ₹1,00,000–₹1,10,000 (₹40,000–₹50,000 net after ₹60,000 subsidy). A 3 kW system costs ₹1,55,000–₹1,65,000 (₹77,000–₹87,000 net after the maximum ₹78,000 PM Surya Ghar subsidy)."
   },
   {
-    question: "What is the rooftop solar capacity limit under BESCOM?",
-    answer: "Under current Karnataka Electricity Regulatory Commission (KERC) and BESCOM rooftop guidelines, domestic consumers can install rooftop solar plants up to 100% of their sanctioned electricity meter load."
+    question: "How much does rooftop solar save on BESCOM electricity bills?",
+    answer: "With Karnataka domestic tariffs averaging ~₹8.10/unit, a 3 kW plant generating ~370 units/month saves roughly ₹3,000/month or over ₹36,000 every year — paying back in under 2.5 years."
   },
   {
-    question: "What is the PM Surya Ghar subsidy in Bengaluru, Mysuru, and Mangaluru?",
-    answer: "Homeowners across all Karnataka DISCOMs (BESCOM, MESCOM, HESCOM, GESCOM, CESC) receive up to ₹78,000 direct bank transfer (DBT) subsidy for residential rooftop installations of 3 kW and above."
+    question: "What is the maximum residential solar capacity allowed under BESCOM & KERC?",
+    answer: "Under Karnataka Electricity Regulatory Commission (KERC) rules, domestic BESCOM, MESCOM, HESCOM, GESCOM, and CESC Mysore consumers can install rooftop solar up to 100% of their sanctioned meter load."
   }
 ];
 ---
@@ -25,33 +26,40 @@ const faqs = [
   <SolarCalculator 
     client:idle 
     initialStateId="ka"
-    pageTitle="Karnataka Solar Rooftop Calculator (BESCOM & All DISCOMs)"
-    pageSubtitle="Estimate solar generation, PM Surya Ghar subsidy, and bill savings for Bengaluru, Mysuru, Mangaluru, Hubballi, Belagavi, and all Karnataka districts."
+    pageTitle="Karnataka Solar Rooftop Calculator (BESCOM Bengaluru &amp; All DISCOMs)"
+    pageSubtitle="Estimate solar generation, ₹78,000 PM Surya Ghar subsidy, and BESCOM net-metering savings for Bengaluru, Mysuru, Mangaluru &amp; Hubballi."
   />
 
-  <section class="max-w-5xl mx-auto px-4 py-12">
-    <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+  <section class="max-w-5xl mx-auto px-4 pb-12">
+    <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm mb-8">
       <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display mb-4">
-        Karnataka Rooftop Solar Economics (BESCOM & KERC)
+        Karnataka Rooftop Solar Cost &amp; BESCOM Guidelines (2026)
       </h2>
       <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
-        Karnataka has consistently ranked among India's foremost renewable energy pioneers. With domestic electricity tariffs in Bengaluru and southern Karnataka averaging <strong>₹8.10 per unit</strong>, residential solar yields an exceptional internal rate of return (IRR) exceeding 30%.
+        With domestic tariffs across Bengaluru and urban Karnataka averaging <strong>₹8.10/unit</strong> and reliable <strong>4.7 peak sun hours/day</strong>, installing rooftop solar under <strong>BESCOM, MESCOM, HESCOM, GESCOM, or CESC</strong> delivers an internal rate of return (IRR) above 30%.
       </p>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
         <div class="p-5 rounded-2xl bg-emerald-50 border border-emerald-200">
-          <h4 class="font-bold text-slate-900 text-base mb-2">⚡ High-Tariff Advantage (₹8.10/unit)</h4>
+          <h3 class="font-bold text-slate-900 text-base mb-2">⚡ BESCOM Bengaluru High-Slab Savings</h3>
           <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            High domestic power slabs ensure rapid capital recovery. A 3 kW setup pays for itself in under 3 years under BESCOM net metering.
+            Households using geysers, EV chargers, or ACs quickly cross Gruha Jyothi limits into ₹8+/unit tiers — making a 2 kW or 3 kW system pay back in just ~2.4–2.9 years.
           </p>
         </div>
         <div class="p-5 rounded-2xl bg-amber-50 border border-amber-200">
-          <h4 class="font-bold text-slate-900 text-base mb-2">☀️ 4.7 Peak Sunshine Hours</h4>
+          <h3 class="font-bold text-slate-900 text-base mb-2">☀️ 100% Sanctioned Load Allowance</h3>
           <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Consistent southern plateau sunshine provides reliable year-round photovoltaic generation across Bengaluru, Mysuru, and central Karnataka.
+            Install up to your sanctioned kilowatt load on single-phase or three-phase domestic connections; apply easily online via PM Surya Ghar &amp; BESCOM portal.
           </p>
         </div>
       </div>
+
+      <div class="pt-4 border-t border-slate-100 flex flex-wrap gap-3 text-xs font-semibold">
+        <a href="/2kw-solar-panel-cost-calculator/" class="text-emerald-700 bg-emerald-50 hover:bg-emerald-100 px-3 py-1.5 rounded-lg">2 kW Bengaluru Cost (₹40k–₹50k Net) →</a>
+        <a href="/sbi-solar-loan-emi-calculator/" class="text-blue-700 bg-blue-50 hover:bg-blue-100 px-3 py-1.5 rounded-lg">Calculate Karnataka Loan EMI →</a>
+      </div>
     </div>
+
+    <FaqSection title="Karnataka &amp; BESCOM Rooftop Solar FAQs" faqs={faqs} />
   </section>
 </BaseLayout>

@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useRef } from 'react';
+import React, { useState, useMemo, useRef, useEffect } from 'react';
 import { 
   Sun, 
   Zap, 
@@ -17,19 +17,22 @@ import {
   PhoneCall
 } from 'lucide-react';
 import { INDIAN_STATES, computeSolarMetrics, type SolarCalculationResult } from '../data/solarData';
+import LoanEmiSection from './LoanEmiSection';
 
 interface Props {
   initialCapacity?: number;
   initialStateId?: string;
   pageTitle?: string;
   pageSubtitle?: string;
+  showLoanCalculator?: boolean;
 }
 
 export default function SolarCalculator({
   initialCapacity,
   initialStateId = 'national',
   pageTitle = "PM Surya Ghar & Rooftop Solar Subsidy Calculator 2026",
-  pageSubtitle = "Calculate exact solar system size (kW), Central Government Subsidy (up to ₹78,000), monthly bill savings, and payback period."
+  pageSubtitle = "Calculate exact solar system size (kW), Central Government Subsidy (up to ₹78,000), monthly bill savings, and payback period.",
+  showLoanCalculator = false
 }: Props) {
   // Input mode
   const [inputMode, setInputMode] = useState<'bill' | 'capacity' | 'units' | 'area'>(
@@ -51,6 +54,18 @@ export default function SolarCalculator({
   const [isSubmittingLead, setIsSubmittingLead] = useState<boolean>(false);
 
   const reportRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!showLeadModal) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setShowLeadModal(false);
+        setLeadSubmitted(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [showLeadModal]);
 
   // Confetti celebratory burst (Dynamically loaded to minimize initial JS bundle)
   const triggerCelebration = async () => {
@@ -140,6 +155,7 @@ export default function SolarCalculator({
       doc.setTextColor(15, 23, 42);
       doc.text('Cost & Government Subsidy Breakdown (PM Surya Ghar)', 14, 95);
       
+      const rateLabel = metrics.netCostToUser <= 200000 ? '6.0%' : '8.15%';
       const rows = [
         ['Total Estimated Benchmark Cost', `Rs. ${metrics.totalCostBeforeSubsidy.toLocaleString('en-IN')}`],
         ['Central Govt. PM Surya Ghar Subsidy (DBT)', `- Rs. ${metrics.centralSubsidy.toLocaleString('en-IN')}`],
@@ -149,7 +165,7 @@ export default function SolarCalculator({
         ['Estimated Annual Electricity Savings', `Rs. ${metrics.annualSavingsRs.toLocaleString('en-IN')}`],
         ['Capital Payback / Break-even Period', `${metrics.paybackPeriodYears} Years`],
         ['25-Year Net Cumulative Lifetime Savings', `Rs. ${metrics.lifetimeSavings25Years.toLocaleString('en-IN')}`],
-        ['Estimated 5-Year Solar Loan EMI (@ 7.0% p.a.)', `Rs. ${metrics.monthlyLoanEmi5Yr.toLocaleString('en-IN')} / month`]
+        [`Estimated 5-Year Solar Loan EMI (@ ${rateLabel} p.a.)`, `Rs. ${metrics.monthlyLoanEmi5Yr.toLocaleString('en-IN')} / month`]
       ];
       
       let y = 105;
@@ -664,10 +680,10 @@ export default function SolarCalculator({
 
           {/* Detailed Financial Breakdown Table */}
           <div className="bg-slate-50 rounded-2xl p-4 sm:p-6 border border-slate-200 mb-8">
-            <h3 className="text-base sm:text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
+            <h2 className="text-base sm:text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
               <TrendingUp className="w-5 h-5 text-emerald-600" />
-              <span>Full Financial & Energy Feasibility Breakdown</span>
-            </h3>
+              <span>Full Financial &amp; Energy Feasibility Breakdown</span>
+            </h2>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               
@@ -710,13 +726,22 @@ export default function SolarCalculator({
               <div className="flex items-center gap-2">
                 <TreePine className="w-5 h-5 text-emerald-700 shrink-0" />
                 <span>
-                  <strong>Green Impact:</strong> Avoids <strong>{metrics.co2SavedTonnesPerYear} Tonnes</strong> of $CO_2$ every year — equivalent to planting <strong>~{metrics.treesEquivalent} trees</strong>!
+                  <strong>Green Impact:</strong> Avoids <strong>{metrics.co2SavedTonnesPerYear} Tonnes</strong> of CO<sub>2</sub> every year — equivalent to planting <strong>~{metrics.treesEquivalent} trees</strong>!
                 </span>
               </div>
               <span className="font-semibold text-emerald-800 bg-white/80 px-2.5 py-1 rounded-lg shrink-0">
                 🌱 100% Eco-Friendly
               </span>
             </div>
+
+            {/* Interactive SBI Solar Loan EMI & Amortization Section */}
+            <LoanEmiSection
+              projectCost={metrics.totalCostBeforeSubsidy}
+              subsidyAmount={metrics.totalSubsidy}
+              systemSizeKw={metrics.systemSizeKw}
+              monthlySavingsRs={metrics.monthlySavingsRs}
+              defaultOpen={showLoanCalculator}
+            />
 
           </div>
 
@@ -764,8 +789,12 @@ export default function SolarCalculator({
           role="dialog"
           aria-modal="true"
           aria-labelledby="lead-modal-title"
+          onClick={() => { setShowLeadModal(false); setLeadSubmitted(false); }}
         >
-          <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 relative animate-in fade-in zoom-in-95 duration-200">
+          <div
+            className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 relative animate-in fade-in zoom-in-95 duration-200"
+            onClick={(e) => e.stopPropagation()}
+          >
             <button
               type="button"
               aria-label="Close quote modal"
@@ -909,7 +938,7 @@ export default function SolarCalculator({
         </div>
         <div className="bg-white p-3.5 rounded-2xl border border-slate-200/80 shadow-sm flex items-center justify-center gap-2">
           <BadgePercent className="w-4 h-4 text-emerald-600 shrink-0" />
-          <span className="text-xs font-semibold text-slate-700">7.0% Collateral-Free Loan</span>
+          <span className="text-xs font-semibold text-slate-700">6.0% SBI Surya Ghar Loan</span>
         </div>
         <div className="bg-white p-3.5 rounded-2xl border border-slate-200/80 shadow-sm flex items-center justify-center gap-2">
           <FileDown className="w-4 h-4 text-emerald-600 shrink-0" />

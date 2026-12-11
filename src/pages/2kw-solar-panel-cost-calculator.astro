@@ -1,22 +1,27 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SolarCalculator from '../components/SolarCalculator';
+import FaqSection from '../components/FaqSection.astro';
 
-const title = "2 kW Solar Panel Price with Subsidy (2026) | Cost & Savings";
-const description = "Calculate 2 kW solar panel price in India with ₹60,000 PM Surya Ghar subsidy. See installation cost, 200 sq ft roof area, daily units, and 3-year payback.";
+const title = "2 kW Solar Panel Price & Subsidy 2026: ₹40k Net After ₹60k";
+const description = "2 kW solar panel price in India is ₹1.00L–₹1.10L. Get ₹60,000 PM Surya Ghar subsidy (net cost ₹40,000–₹50,000). Check roof area, daily units, EMI & savings.";
 
 const faqs = [
   {
-    question: "How much is the subsidy for a 2 kW solar plant?",
-    answer: "Under the PM Surya Ghar: Muft Bijli Yojana, a flat subsidy of ₹60,000 (₹30,000 per kW) is provided for a 2 kW residential solar system."
+    question: "How much is the government subsidy for a 2 kW solar panel system?",
+    answer: "Under the PM Surya Ghar: Muft Bijli Yojana, you get a flat Central Government DBT subsidy of ₹60,000 (₹30,000 per kW) for a 2 kW residential solar plant. States like Uttar Pradesh and Odisha add further state top-up subsidies."
   },
   {
-    question: "What is the net investment for a 2 kW solar setup?",
-    answer: "The benchmark cost of a 2 kW setup is around ₹1,00,000 to ₹1,10,000. After the ₹60,000 government subsidy, your net cost is approximately ₹40,000 to ₹50,000."
+    question: "What is the 2 kW solar panel price after subsidy in India?",
+    answer: "Benchmark turnkey pricing for a 2 kW on-grid solar system ranges from ₹1,00,000 to ₹1,10,000. Deducting the ₹60,000 central subsidy brings your net cost down to just ₹40,000 to ₹50,000."
   },
   {
-    question: "Can a 2 kW solar system run an air conditioner?",
-    answer: "A 2 kW solar system produces about 8 to 9 units per day (approx. 240 to 270 units per month). It can comfortably power a 1-ton 5-star inverter air conditioner for 4 to 5 hours daily, along with your refrigerator and basic appliances."
+    question: "How many units does a 2 kW solar system produce and what appliances can it run?",
+    answer: "A 2 kW setup generates 8 to 9 units per day (240 to 270 units/month), ideal for a 2BHK home paying ₹1,500 to ₹2,200 monthly bills. It offsets a refrigerator, TV, WiFi, 4 fans, LED lights, and a 1-ton 5-star inverter AC for 4–5 hours daily."
+  },
+  {
+    question: "What is the roof area and SBI loan EMI for a 2 kW system?",
+    answer: "It requires ~190 sq. ft. of shadow-free roof area. Under the SBI Surya Ghar solar loan (@ 6.00% p.a., 10% margin ₹11,000), after adjusting the ₹60,000 subsidy, your 5-year EMI is only ~₹754/month!"
   }
 ];
 ---
@@ -25,36 +30,83 @@ const faqs = [
   <SolarCalculator 
     client:idle 
     initialCapacity={2}
-    pageTitle="2 kW Solar Panel System — Cost, Subsidy & Savings (2026)"
-    pageSubtitle="Perfect for 2BHK households with monthly electricity bills between ₹1,500 and ₹2,200. Eligible for ₹60,000 central subsidy."
+    pageTitle="2 kW Solar Panel System — Price, ₹60,000 Subsidy &amp; Savings (2026)"
+    pageSubtitle="Best value for 2BHK homes with ₹1,400–₹2,200 monthly bills. Eligible for flat ₹60,000 central subsidy across India."
   />
 
-  <section class="max-w-5xl mx-auto px-4 py-12">
-    <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+  <section class="max-w-5xl mx-auto px-4 pb-12">
+    <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm mb-8">
       <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display mb-4">
-        2 kW Rooftop Solar System: Optimal for 2BHK Homes
+        2 kW Solar Panel Price, Subsidy &amp; Output Overview (2026)
       </h2>
       <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
-        A 2 kW solar power plant generates roughly <strong>240 to 270 units per month</strong>. It requires approximately <strong>190 to 200 square feet of shadow-free rooftop space</strong>, making it the most sensible option for urban duplexes and medium-sized households.
+        A <strong>2 kW on-grid solar power plant</strong> requires <strong>4 panels (540W–550W)</strong> and only <strong>190 sq. ft. of shadow-free roof space</strong>. Generating 240–270 units per month, it eliminates up to ₹22,000–₹26,000 in annual electricity bills and delivers the maximum ₹30,000/kW subsidy rate under PM Surya Ghar.
       </p>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
         <div class="p-5 rounded-2xl bg-emerald-50 border border-emerald-200">
-          <div class="text-xs font-bold text-emerald-800 uppercase">Turnkey Benchmark Cost</div>
+          <div class="text-xs font-bold text-emerald-800 uppercase">Turnkey Benchmark Price</div>
           <div class="text-2xl font-bold text-slate-900 mt-1 mb-1">₹1,00,000 – ₹1,10,000</div>
-          <p class="text-xs text-slate-600">Complete setup with DCR panels and net meter.</p>
+          <p class="text-xs text-slate-600">Complete installation with DCR panels, 2 kW inverter &amp; DISCOM net meter.</p>
         </div>
         <div class="p-5 rounded-2xl bg-amber-50 border border-amber-200">
-          <div class="text-xs font-bold text-amber-800 uppercase">Govt. DBT Subsidy</div>
+          <div class="text-xs font-bold text-amber-800 uppercase">Central DBT Subsidy</div>
           <div class="text-2xl font-bold text-amber-600 mt-1 mb-1">₹60,000 Flat</div>
-          <p class="text-xs text-slate-600">Disbursed directly into your bank account.</p>
+          <p class="text-xs text-slate-600">₹30,000/kW credited directly to your bank account within ~30 days.</p>
         </div>
         <div class="p-5 rounded-2xl bg-blue-50 border border-blue-200">
-          <div class="text-xs font-bold text-blue-800 uppercase">Net Cost to You</div>
+          <div class="text-xs font-bold text-blue-800 uppercase">Net Out-of-Pocket Cost</div>
           <div class="text-2xl font-bold text-blue-800 mt-1 mb-1">₹40,000 – ₹50,000</div>
-          <p class="text-xs text-slate-600">Recovers full capital cost in ~2.8 years!</p>
+          <p class="text-xs text-slate-600">Full capital payback in ~2.5 years, followed by 22+ years free power.</p>
         </div>
       </div>
+
+      <h3 class="text-xl font-bold text-slate-900 mb-3">State-Wise 2 kW Solar Net Cost Comparison</h3>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs sm:text-sm border-collapse">
+          <thead>
+            <tr class="bg-slate-100 text-slate-800">
+              <th class="p-3 font-bold">State / Region</th>
+              <th class="p-3 font-bold">Central + State Subsidy</th>
+              <th class="p-3 font-bold">Est. Net Cost (2 kW)</th>
+              <th class="p-3 font-bold">Est. Monthly Savings</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 text-slate-700">
+            <tr>
+              <td class="p-3 font-semibold text-slate-900"><a href="/solar-calculator-gujarat/" class="underline hover:text-emerald-700">Gujarat (PGVCL / DGVCL / MGVCL)</a></td>
+              <td class="p-3 font-semibold text-emerald-700">₹60,000</td>
+              <td class="p-3">₹40,000 – ₹50,000</td>
+              <td class="p-3">₹1,850 – ₹2,100 / mo</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-semibold text-slate-900"><a href="/solar-calculator-maharashtra/" class="underline hover:text-emerald-700">Maharashtra (MSEDCL / Pune / Mumbai)</a></td>
+              <td class="p-3 font-semibold text-emerald-700">₹60,000</td>
+              <td class="p-3">₹40,000 – ₹50,000</td>
+              <td class="p-3">₹2,200 – ₹2,800 / mo</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-semibold text-slate-900"><a href="/solar-calculator-uttar-pradesh/" class="underline hover:text-emerald-700">Uttar Pradesh (UPPCL + UPNEDA)</a></td>
+              <td class="p-3 font-semibold text-emerald-700">₹90,000 (₹60k + ₹30k)</td>
+              <td class="p-3 font-bold text-emerald-800">₹20,000</td>
+              <td class="p-3">₹1,750 / mo</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-semibold text-slate-900"><a href="/solar-calculator-odisha/" class="underline hover:text-emerald-700">Odisha (OREDA + Central)</a></td>
+              <td class="p-3 font-semibold text-emerald-700">₹1,10,000 (₹60k + ₹50k)</td>
+              <td class="p-3 font-bold text-emerald-800">Near Zero Balance!</td>
+              <td class="p-3">₹1,620 / mo</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="mt-6 pt-5 border-t border-slate-100 flex flex-wrap gap-3 text-xs font-semibold">
+        <a href="/sbi-solar-loan-emi-calculator/" class="text-blue-700 bg-blue-50 hover:bg-blue-100 px-3 py-1.5 rounded-lg">Calculate 2 kW SBI EMI (₹754/mo) →</a>
+        <a href="/3kw-solar-panel-cost-calculator/" class="text-emerald-700 bg-emerald-50 hover:bg-emerald-100 px-3 py-1.5 rounded-lg">Upgrade to 3 kW (₹78k Max Subsidy) →</a>
+      </div>
     </div>
+
+    <FaqSection title="2 kW Solar System Cost &amp; Subsidy FAQs" faqs={faqs} />
   </section>
 </BaseLayout>

@@ -1,18 +1,23 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SolarCalculator from '../components/SolarCalculator';
+import FaqSection from '../components/FaqSection.astro';
 
-const title = "Solar Calculator Gujarat 2026 - Surya Gujarat Subsidy";
-const description = "Calculate rooftop solar cost and subsidy in Gujarat. Surya Gujarat portal guidelines, DGVCL, PGVCL, UGVCL, MGVCL net metering, and 5.2 peak sun hours savings.";
+const title = "Solar Calculator Gujarat 2026 | PM Surya Ghar & DISCOM Subsidy";
+const description = "Calculate rooftop solar price & subsidy in Gujarat for 2 kW & 3 kW plants. Check MGVCL, PGVCL, UGVCL, DGVCL & Torrent net metering, 5.2 sun hours & EMI.";
 
 const faqs = [
   {
-    question: "Why is Gujarat a leader in rooftop solar?",
-    answer: "Gujarat receives an exceptional average of 5.2 peak sunshine hours per day. With over 80% sunny days in the year and streamlined digital approvals via the Surya Gujarat portal, Gujarat boasts the highest rooftop solar adoption in India."
+    question: "How much is the Gujarat solar subsidy for 2 kW and 3 kW home systems?",
+    answer: "Under the PM Surya Ghar: Muft Bijli Yojana (integrated with Surya Gujarat), homeowners under PGVCL, DGVCL, UGVCL, MGVCL, and Torrent Power receive ₹30,000 for 1 kW, ₹60,000 for 2 kW, and the maximum ₹78,000 DBT subsidy for 3 kW+ rooftop solar."
   },
   {
-    question: "What is the subsidy for rooftop solar in Ahmedabad and Surat?",
-    answer: "Under the PM Surya Ghar: Muft Bijli Yojana, residential consumers of Torrent Power, UGVCL, DGVCL, and PGVCL are entitled to up to ₹78,000 direct central cash subsidy for a 3 kW system."
+    question: "How many electricity units does rooftop solar generate in Gujarat?",
+    answer: "With an exceptional 5.2 peak sunshine hours per day across Ahmedabad, Surat, Vadodara, and Rajkot, a 2 kW system yields ~275 units/month and a 3 kW system generates ~410–430 units/month."
+  },
+  {
+    question: "How do MGVCL, PGVCL, DGVCL, and UGVCL solar billing work?",
+    answer: "All four GUVNL state utilities (MGVCL, PGVCL, DGVCL, UGVCL) plus Torrent Power credit exported surplus solar power directly against your bi-monthly domestic consumption bill via automated net metering."
   }
 ];
 ---
@@ -21,33 +26,72 @@ const faqs = [
   <SolarCalculator 
     client:idle 
     initialStateId="gj"
-    pageTitle="Gujarat Solar Rooftop Calculator (Surya Gujarat & DISCOMs)"
-    pageSubtitle="Estimate your solar generation, PM Surya Ghar subsidy, and power bill savings for Ahmedabad, Surat, Vadodara, Rajkot, and all Gujarat cities."
+    pageTitle="Gujarat Solar Rooftop Calculator (MGVCL, PGVCL, UGVCL &amp; DGVCL)"
+    pageSubtitle="Calculate exact subsidy (₹60k–₹78k), solar generation &amp; bill savings for Ahmedabad, Surat, Vadodara, Rajkot, and all Gujarat DISCOMs."
   />
 
-  <section class="max-w-5xl mx-auto px-4 py-12">
-    <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+  <section class="max-w-5xl mx-auto px-4 pb-12">
+    <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm mb-8">
       <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display mb-4">
-        Gujarat Solar Energy Advantage
+        Gujarat Rooftop Solar Cost, Subsidy &amp; DISCOM Guide (2026)
       </h2>
       <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
-        Gujarat enjoys India's highest solar irradiance with over <strong>300 clear sunny days</strong> every year. The state's unified power utilities (DGVCL, MGVCL, PGVCL, UGVCL, and Torrent Power) provide streamlined digital net-metering approvals.
+        Gujarat leads India in residential solar adoption thanks to <strong>300+ clear sunny days (5.2 peak sun hours/day)</strong> and streamlined net metering across <strong>PGVCL, DGVCL, MGVCL, UGVCL, and Torrent Power</strong>. Higher irradiance means solar plants in Gujarat produce 15% more electricity per kW than the national average.
       </p>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="overflow-x-auto mb-6">
+        <table class="w-full text-left text-xs sm:text-sm border-collapse">
+          <thead>
+            <tr class="bg-slate-100 text-slate-800">
+              <th class="p-3 font-bold">Solar Size</th>
+              <th class="p-3 font-bold">Approx. Turnkey Cost</th>
+              <th class="p-3 font-bold text-emerald-700">PM Surya Ghar Subsidy</th>
+              <th class="p-3 font-bold">Net Out-of-Pocket</th>
+              <th class="p-3 font-bold">Gujarat Monthly Units</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 text-slate-700">
+            <tr>
+              <td class="p-3 font-semibold"><a href="/1kw-solar-panel-cost-calculator/" class="underline hover:text-emerald-700">1 kW Plant</a></td>
+              <td class="p-3">₹55,000</td>
+              <td class="p-3 font-bold text-emerald-600">₹30,000</td>
+              <td class="p-3 font-semibold">₹25,000</td>
+              <td class="p-3">~137 Units / mo</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-semibold"><a href="/2kw-solar-panel-cost-calculator/" class="underline hover:text-emerald-700">2 kW Plant</a></td>
+              <td class="p-3">₹1,10,000</td>
+              <td class="p-3 font-bold text-emerald-600">₹60,000</td>
+              <td class="p-3 font-semibold">₹50,000</td>
+              <td class="p-3">~275 Units / mo</td>
+            </tr>
+            <tr class="bg-emerald-50/70 font-semibold">
+              <td class="p-3"><a href="/3kw-solar-panel-cost-calculator/" class="underline text-emerald-900">3 kW Plant (Best Seller)</a></td>
+              <td class="p-3">₹1,65,000</td>
+              <td class="p-3 font-bold text-emerald-700">₹78,000</td>
+              <td class="p-3 font-bold text-emerald-950">₹87,000</td>
+              <td class="p-3 text-emerald-800">~410 Units / mo</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
         <div class="p-5 rounded-2xl bg-emerald-50 border border-emerald-200">
-          <h4 class="font-bold text-slate-900 text-base mb-2">☀️ 5.2 Peak Sun Hours Per Day</h4>
+          <h3 class="font-bold text-slate-900 text-base mb-2">☀️ Supported Gujarat Utilities</h3>
           <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Generates 15% to 20% more electricity units per kilowatt installed compared to the national average, ensuring capital recovery in under 3 years.
+            <strong>MGVCL</strong> (Central Gujarat / Vadodara), <strong>DGVCL</strong> (South Gujarat / Surat), <strong>PGVCL</strong> (Saurashtra / Rajkot), <strong>UGVCL</strong> (North Gujarat), and <strong>Torrent Power</strong> (Ahmedabad, Gandhinagar &amp; Surat).
           </p>
         </div>
-        <div class="p-5 rounded-2xl bg-emerald-50 border border-emerald-200">
-          <h4 class="font-bold text-slate-900 text-base mb-2">⚡ Rapid Net-Metering Grid Synchronization</h4>
+        <div class="p-5 rounded-2xl bg-amber-50 border border-amber-200">
+          <h3 class="font-bold text-slate-900 text-base mb-2">⚡ Fast Capital Recovery (~2.8 Yrs)</h3>
           <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Fast bi-directional meter commissioning and automated energy credits reflected on your regular bimonthly electricity bill.
+            With 137+ units per kW every month, homeowners recover net capital in ~2.8 years — and can also finance via <a href="/sbi-solar-loan-emi-calculator/" class="underline font-semibold text-amber-900">6.0% SBI Surya Ghar EMI (~₹754/mo for 2 kW)</a>.
           </p>
         </div>
       </div>
     </div>
+
+    <FaqSection title="Gujarat Solar Subsidy &amp; DISCOM Net Metering FAQs" faqs={faqs} />
   </section>
 </BaseLayout>

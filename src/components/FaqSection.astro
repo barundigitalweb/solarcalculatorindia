@@ -1,0 +1,36 @@
+---
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+interface Props {
+  title?: string;
+  faqs: FaqItem[];
+}
+
+const {
+  title = "Frequently Asked Questions (FAQs)",
+  faqs = []
+} = Astro.props;
+---
+
+{faqs.length > 0 && (
+  <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm mt-8">
+    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 font-display mb-5">
+      {title}
+    </h2>
+    <div class="divide-y divide-slate-200">
+      {faqs.map((faq) => (
+        <div class="py-4 first:pt-0 last:pb-0">
+          <h3 class="text-base sm:text-lg font-bold text-slate-900 mb-1.5">
+            {faq.question}
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            {faq.answer}
+          </p>
+        </div>
+      ))}
+    </div>
+  </div>
+)}

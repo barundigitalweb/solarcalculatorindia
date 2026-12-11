@@ -62,7 +62,7 @@ export const INDIAN_STATES: StateDiscom[] = [
     discom: 'BSES Rajdhani / BSES Yamuna / TPDDL',
     avgTariff: 7.2,
     sunHours: 4.6,
-    stateSubsidyNote: 'Generation Based Incentive (GBI) of ₹3/unit for 3 years under Delhi Solar Policy 2024.'
+    stateSubsidyNote: 'Delhi Solar Policy offers ₹3/unit GBI (up to 3 kW) for 5 years plus state capital subsidy provisions up to ₹78,000.'
   },
   {
     id: 'ga',
@@ -86,7 +86,7 @@ export const INDIAN_STATES: StateDiscom[] = [
     discom: 'DHBVN / UHBVN',
     avgTariff: 7.0,
     sunHours: 4.7,
-    stateSubsidyNote: 'Haryana offers simple bi-directional net-metering protocol.'
+    stateSubsidyNote: 'DHBVN & UHBVN net metering + extra ₹25,000/kW (up to 2 kW) state assistance for eligible Antyodaya PPP families.'
   },
   {
     id: 'jh',
@@ -142,7 +142,8 @@ export const INDIAN_STATES: StateDiscom[] = [
     discom: 'TPCODL / TPNODL / TPSODL / TPWODL',
     avgTariff: 6.7,
     sunHours: 4.6,
-    stateSubsidyNote: 'OREDA digital rooftop net-metering processing.'
+    stateSubsidyAmount: 60000,
+    stateSubsidyNote: 'OREDA facilitates up to ₹60,000 state top-up subsidy (₹25k/kW up to 2 kW + ₹10k for 3rd kW) over Central ₹78,000 subsidy!'
   },
   {
     id: 'pb',
@@ -262,13 +263,120 @@ export function calculateBenchmarkCost(kw: number): number {
   return kw * 49000; // 10kW ~ 4,90,000
 }
 
-// 5-Year Collateral-Free Solar Loan EMI @ 7.0% Repo-rate per annum
-export function calculateSolarLoanEmi(principal: number, annualRatePercent: number = 7.0, tenureYears: number = 5): number {
+export function calculateStateSubsidy(stateId: string, kw: number): number {
+  if (kw <= 0) return 0;
+  if (stateId === 'up' || stateId === 'up-rural') {
+    // UP UPNEDA: ₹15,000 per kW up to 2 kW (Max ₹30,000)
+    return Math.min(30000, Math.round(kw * 15000));
+  }
+  if (stateId === 'od') {
+    // Odisha State Support: ₹25,000/kW up to 2 kW + ₹10,000 for 3rd kW (Max ₹60,000)
+    if (kw <= 2) return Math.round(kw * 25000);
+    if (kw <= 3) return 50000 + Math.round((kw - 2) * 10000);
+    return 60000;
+  }
+  return 0;
+}
+
+export interface YearlyLoanScheduleRow {
+  year: number;
+  openingBalance: number;
+  principalPaid: number;
+  interestPaid: number;
+  closingBalance: number;
+}
+
+export interface SolarLoanBreakdown {
+  projectCost: number;
+  marginPercent: number;
+  marginMoney: number;
+  loanAmount: number;
+  subsidyAmount: number;
+  netLoanAfterSubsidy: number;
+  interestRatePercent: number;
+  tenureYears: number;
+  initialMonthlyEmi: number;
+  postSubsidyMonthlyEmi: number;
+  totalInterestPayable: number;
+  totalRepaymentAmount: number;
+  yearlySchedule: YearlyLoanScheduleRow[];
+}
+
+// Collateral-Free Solar Loan EMI calculator
+export function calculateSolarLoanEmi(principal: number, annualRatePercent: number = 6.0, tenureYears: number = 5): number {
   if (principal <= 0) return 0;
+  const totalMonths = Math.max(1, tenureYears * 12);
+  if (annualRatePercent <= 0) return Math.round(principal / totalMonths);
   const monthlyRate = annualRatePercent / 12 / 100;
-  const totalMonths = tenureYears * 12;
   const emi = (principal * monthlyRate * Math.pow(1 + monthlyRate, totalMonths)) / (Math.pow(1 + monthlyRate, totalMonths) - 1);
   return Math.round(emi);
+}
+
+// Detailed Loan Breakdown & Year-by-Year Amortization Schedule (SBI Surya Ghar model)
+export function calculateLoanBreakdown(
+  projectCost: number,
+  subsidyAmount: number,
+  interestRatePercent: number = 6.0,
+  tenureYears: number = 5,
+  marginPercent: number = 10
+): SolarLoanBreakdown {
+  const safeCost = Math.max(0, projectCost);
+  const marginMoney = Math.round((safeCost * marginPercent) / 100);
+  const loanAmount = Math.max(0, safeCost - marginMoney);
+  const netLoanAfterSubsidy = Math.max(0, loanAmount - subsidyAmount);
+
+  const initialMonthlyEmi = calculateSolarLoanEmi(loanAmount, interestRatePercent, tenureYears);
+  const postSubsidyMonthlyEmi = calculateSolarLoanEmi(netLoanAfterSubsidy, interestRatePercent, tenureYears);
+
+  // Build year-by-year schedule based on effective post-subsidy principal
+  const monthlyRate = interestRatePercent / 12 / 100;
+  const yearlySchedule: YearlyLoanScheduleRow[] = [];
+  let balance = netLoanAfterSubsidy;
+  let totalInterestPayable = 0;
+
+  for (let year = 1; year <= tenureYears; year++) {
+    const openingBalance = Math.round(balance);
+    let yearPrincipal = 0;
+    let yearInterest = 0;
+
+    for (let m = 1; m <= 12; m++) {
+      if (balance <= 0) break;
+      const interestForMonth = balance * monthlyRate;
+      const emiPayment = interestRatePercent <= 0
+        ? Math.min(balance, netLoanAfterSubsidy / (tenureYears * 12))
+        : Math.min(balance + interestForMonth, postSubsidyMonthlyEmi);
+      const principalForMonth = Math.max(0, emiPayment - interestForMonth);
+
+      yearInterest += interestForMonth;
+      yearPrincipal += principalForMonth;
+      balance = Math.max(0, balance - principalForMonth);
+    }
+
+    totalInterestPayable += yearInterest;
+    yearlySchedule.push({
+      year,
+      openingBalance,
+      principalPaid: Math.round(yearPrincipal),
+      interestPaid: Math.round(yearInterest),
+      closingBalance: Math.round(balance)
+    });
+  }
+
+  return {
+    projectCost: safeCost,
+    marginPercent,
+    marginMoney,
+    loanAmount,
+    subsidyAmount,
+    netLoanAfterSubsidy,
+    interestRatePercent,
+    tenureYears,
+    initialMonthlyEmi,
+    postSubsidyMonthlyEmi,
+    totalInterestPayable: Math.round(totalInterestPayable),
+    totalRepaymentAmount: Math.round(netLoanAfterSubsidy + totalInterestPayable),
+    yearlySchedule
+  };
 }
 
 // Main Calculation Engine
@@ -304,7 +412,7 @@ export function computeSolarMetrics(
   const roofAreaSqFt = Math.round(capacityKw * 95);
   const totalCostBeforeSubsidy = calculateBenchmarkCost(capacityKw);
   const centralSubsidy = calculateCentralSubsidy(capacityKw);
-  const stateSubsidy = (state.stateSubsidyAmount && capacityKw >= 2) ? Math.min(state.stateSubsidyAmount, capacityKw * 10000) : 0;
+  const stateSubsidy = calculateStateSubsidy(state.id, capacityKw);
   const totalSubsidy = centralSubsidy + stateSubsidy;
   const netCostToUser = Math.max(0, totalCostBeforeSubsidy - totalSubsidy);
 
@@ -332,8 +440,9 @@ export function computeSolarMetrics(
   }
   const lifetimeNetSavings = Math.round(lifetimeSavings - netCostToUser);
 
-  // Solar Loan EMI (5 years @ 7%)
-  const monthlyLoanEmi5Yr = calculateSolarLoanEmi(netCostToUser, 7.0, 5);
+  // Solar Loan EMI (5 years @ 6.0% SBI Surya Ghar slab up to 3kW, 8.15% above ₹2L)
+  const defaultLoanRate = netCostToUser <= 200000 ? 6.0 : 8.15;
+  const monthlyLoanEmi5Yr = calculateSolarLoanEmi(netCostToUser, defaultLoanRate, 5);
 
   // Environmental Impact
   // 1 unit of coal power = ~0.82 kg CO2 in India

@@ -1,22 +1,27 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SolarCalculator from '../components/SolarCalculator';
+import FaqSection from '../components/FaqSection.astro';
 
-const title = "3 kW Solar Panel Price with Subsidy in India (2026) | Calculator";
-const description = "Calculate 3 kW solar panel price with ₹78,000 PM Surya Ghar subsidy. See turnkey installation cost, 300 sq ft roof area, monthly units, and 3-year payback.";
+const title = "3 kW Solar Panel Price & Subsidy 2026: ₹72k Net After ₹78k";
+const description = "3 kW solar panel price in India is ₹1.50L–₹1.65L. Get ₹78,000 PM Surya Ghar subsidy (net cost ₹72,000). Check roof area, 360 monthly units, EMI & 3-yr payback.";
 
 const faqs = [
   {
-    question: "How much does a 3 kW solar system cost with subsidy in India?",
-    answer: "A standard on-grid 3 kW solar system benchmark cost is around ₹1,50,000 to ₹1,65,000. With the maximum Central Government PM Surya Ghar subsidy of ₹78,000, your net out-of-pocket investment is only ₹72,000 to ₹87,000."
+    question: "How much does a 3 kW solar system cost with subsidy under PM Surya Ghar?",
+    answer: "A standard on-grid 3 kW solar panel system costs ₹1,50,000 to ₹1,65,000 before subsidy. With the maximum ₹78,000 Central Government PM Surya Ghar subsidy, your net out-of-pocket investment drops to just ₹72,000 to ₹87,000 (and even lower in states like Uttar Pradesh and Odisha with state top-up subsidies)."
   },
   {
-    question: "How many units does a 3 kW solar panel produce per day?",
-    answer: "In India, a 3 kW solar setup produces between 12 and 14 units (kWh) of electricity per day on average, resulting in approximately 360 to 400 units every month."
+    question: "How many units does a 3 kW solar panel produce per day and month?",
+    answer: "In India, a 3 kW solar setup generates 12 to 14 units (kWh) per day depending on location and sunshine hours, producing approximately 360 to 420 units per month and saving ₹2,500 to ₹3,800 every month."
   },
   {
-    question: "Can a 3 kW solar system run 1.5 ton AC and refrigerator?",
-    answer: "Yes! A 3 kW on-grid solar plant generates enough power to comfortably offset the energy consumption of a 1.5-ton inverter air conditioner, a double-door refrigerator, washing machine, LED lights, fans, and television."
+    question: "Can a 3 kW solar system run a 1.5 ton AC and refrigerator?",
+    answer: "Yes! An on-grid 3 kW solar plant tied to your DISCOM net meter generates enough daytime units to offset a 1.5-ton inverter air conditioner, double-door refrigerator, washing machine, geyser, fans, and LED lights."
+  },
+  {
+    question: "What is the EMI for a 3 kW solar plant under SBI Surya Ghar loan?",
+    answer: "After paying 10% margin money (₹16,500) and adjusting the ₹78,000 subsidy against an SBI Surya Ghar loan at 6.00% p.a., the net loan of ₹70,500 carries an EMI of just ₹1,363/month (5 years) or ₹783/month (10 years)."
   }
 ];
 ---
@@ -25,69 +30,83 @@ const faqs = [
   <SolarCalculator 
     client:idle 
     initialCapacity={3}
-    pageTitle="3 kW Solar Panel System — Cost, Subsidy & Savings Calculator"
-    pageSubtitle="India's most popular residential solar configuration. Eligible for the maximum ₹78,000 PM Surya Ghar cash subsidy."
+    pageTitle="3 kW Solar Panel System — Cost, ₹78,000 Subsidy &amp; Savings Calculator"
+    pageSubtitle="India's #1 most popular home solar configuration. Eligible for the maximum ₹78,000 PM Surya Ghar DBT subsidy across all states."
   />
 
-  <section class="max-w-5xl mx-auto px-4 py-12">
-    <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+  <section class="max-w-5xl mx-auto px-4 pb-12">
+    <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm mb-8">
       <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display mb-4">
-        Why 3 kW is the Sweet Spot for Indian Households
+        3 kW Solar System Price &amp; Subsidy Breakdown (2026)
       </h2>
       <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
-        Over 65% of residential solar installations in India are <strong>3 kW on-grid systems</strong>. Here is why the 3 kW plant offers the highest return on investment:
+        Over 65% of residential rooftop installations under PM Surya Ghar: Muft Bijli Yojana are <strong>3 kW on-grid systems</strong>. Generating <strong>360+ units per month</strong> across <strong>~285 sq. ft. of roof space</strong>, 3 kW maximizes the ₹78,000 central subsidy cap for families paying ₹2,500 to ₹4,000 monthly electricity bills.
       </p>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
         <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
-          <h4 class="font-bold text-slate-900 text-base mb-2">🎯 Maximum ₹78,000 Subsidy Utilization</h4>
+          <h3 class="font-bold text-slate-900 text-base mb-1.5">💰 ₹1.50L–₹1.65L Total Price</h3>
           <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            The Government of India caps the PM Surya Ghar subsidy at ₹78,000. By installing a 3 kW system, you extract the maximum financial assistance of 50% of the benchmark equipment cost.
+            Includes Tier-1 545W+ Mono PERC / Bifacial DCR panels, 3 kW MPPT on-grid inverter, GI structure, ACDB/DCDB protection &amp; net metering.
           </p>
         </div>
 
-        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
-          <h4 class="font-bold text-slate-900 text-base mb-2">⚡ 300 Free Units / Month Target</h4>
+        <div class="p-5 rounded-2xl bg-emerald-50 border border-emerald-200">
+          <h3 class="font-bold text-emerald-950 text-base mb-1.5">🏛️ ₹78,000 Central + State Top-Up</h3>
+          <p class="text-xs sm:text-sm text-emerald-900 leading-relaxed">
+            Receive ₹78,000 central DBT nationwide. In <a href="/solar-calculator-uttar-pradesh/" class="underline font-semibold">UP</a> (₹1,08,000 total) and <a href="/solar-calculator-odisha/" class="underline font-semibold">Odisha</a> (up to ₹1,38,000), state top-ups cut net cost even further!
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-amber-50 border border-amber-200">
+          <h3 class="font-bold text-slate-900 text-base mb-1.5">❄️ Appliances Supported (3 kW)</h3>
           <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            The scheme aims to eliminate electricity bills up to 300 units per month. A 3 kW setup produces ~360 units per month, completely wiping out typical electricity bills of ₹2,500 to ₹3,500.
+            Offsets 1 × 1.5 Ton Inverter AC, 1 Refrigerator, 1 Washing Machine, TV, WiFi Router, Water Pump, 5 Fans &amp; 10+ LED lights via net metering.
           </p>
         </div>
       </div>
 
-      <h3 class="text-xl font-bold text-slate-900 mb-4">3 kW System Equipment Specifications</h3>
+      <h3 class="text-xl font-bold text-slate-900 mb-4">3 kW System Equipment Specifications &amp; Warranties</h3>
       <div class="overflow-x-auto">
         <table class="w-full text-left text-xs sm:text-sm border-collapse">
           <thead>
             <tr class="bg-slate-100 text-slate-800">
               <th class="p-3 font-bold">Component</th>
-              <th class="p-3 font-bold">Typical Specification</th>
+              <th class="p-3 font-bold">Recommended 2026 Specification</th>
               <th class="p-3 font-bold">Warranty</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-200 text-slate-700">
             <tr>
-              <td class="p-3 font-medium">Solar Panels</td>
-              <td class="p-3">6 x 540W or 550W Mono PERC / Bi-facial DCR Modules</td>
-              <td class="p-3 font-semibold text-emerald-600">25-Year Performance Warranty</td>
+              <td class="p-3 font-medium">Solar Panels (ALMM DCR)</td>
+              <td class="p-3">6 × 545W / 550W Mono PERC or TOPCon Bi-facial DCR Modules</td>
+              <td class="p-3 font-semibold text-emerald-600">25–30 Yr Linear Output</td>
             </tr>
             <tr>
-              <td class="p-3 font-medium">Grid-Tie Inverter</td>
-              <td class="p-3">3 kW Single Phase On-Grid String Inverter (WiFi enabled)</td>
-              <td class="p-3">5 to 10-Year Warranty</td>
+              <td class="p-3 font-medium">On-Grid Inverter</td>
+              <td class="p-3">3 kW Single-Phase Grid-Tie String Inverter (IP65, WiFi app)</td>
+              <td class="p-3">7 to 10-Year Replacement</td>
             </tr>
             <tr>
               <td class="p-3 font-medium">Mounting Structure</td>
-              <td class="p-3">Hot-Dip Galvanized Iron (GI) or Anodized Aluminium (wind rating 150 km/h)</td>
-              <td class="p-3">15-Year Structural Warranty</td>
+              <td class="p-3">Hot-Dip Galvanized Iron (HDGI) / Anodized Aluminium (150 km/h wind)</td>
+              <td class="p-3">15-Year Structural</td>
             </tr>
             <tr>
-              <td class="p-3 font-medium">Net Meter</td>
-              <td class="p-3">Bi-directional Smart Meter approved by DISCOM</td>
-              <td class="p-3">DISCOM Standard</td>
+              <td class="p-3 font-medium">Net Meter &amp; Protection</td>
+              <td class="p-3">Bi-directional Smart Meter, Lightning Arrester, AC/DC Surge Arresters</td>
+              <td class="p-3">DISCOM Certified</td>
             </tr>
           </tbody>
         </table>
       </div>
+
+      <div class="mt-6 pt-5 border-t border-slate-100 flex flex-wrap gap-3 text-xs font-semibold">
+        <a href="/sbi-solar-loan-emi-calculator/" class="text-blue-700 bg-blue-50 hover:bg-blue-100 px-3 py-1.5 rounded-lg">Calculate 3 kW SBI Loan EMI (₹1,363/mo) →</a>
+        <a href="/2kw-solar-panel-cost-calculator/" class="text-slate-700 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg">Compare 2 kW System (₹60k Subsidy) →</a>
+      </div>
     </div>
+
+    <FaqSection title="3 kW Solar Panel Cost &amp; Subsidy FAQs" faqs={faqs} />
   </section>
 </BaseLayout>

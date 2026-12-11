@@ -1,36 +1,39 @@
 # Solar Calculator India
 
-> Free, independent rooftop solar feasibility, PM Surya Ghar: Muft Bijli Yojana (2026) government subsidy estimator, and monthly electricity savings calculator for Indian households.
+> Free, independent rooftop solar feasibility, PM Surya Ghar: Muft Bijli Yojana (2026) government subsidy estimator, SBI Surya Ghar solar loan EMI planner, and monthly electricity savings calculator for Indian households.
 
 ## Platform Summary
-Solar Calculator India is a client-side web utility providing transparent solar generation forecasts, central financial assistance (CFA) DBT subsidy calculations, DISCOM-specific tariff simulations, and SBI concessional solar loan payback modeling across India.
+Solar Calculator India is a client-side web utility providing transparent solar generation forecasts, central financial assistance (CFA) DBT subsidy calculations, state top-up subsidies, DISCOM-specific tariff simulations, and SBI concessional solar loan repayment schedules across India.
 
 ## Official Subsidy Slabs (PM Surya Ghar 2026)
 - 1 kW System: ₹30,000 Direct Central DBT Subsidy
 - 2 kW System: ₹60,000 Direct Central DBT Subsidy
 - 3 kW+ System: ₹78,000 Maximum Central DBT Subsidy
-- Typical Solar Generation: 120 kWh (units) per month per kW installed capacity
-- Standard Payback: 2.8 to 3.5 years depending on local state DISCOM tariff
+- State Top-Ups: Uttar Pradesh (up to ₹30,000 extra), Odisha (up to ₹60,000 extra via OREDA), Delhi (5-year ₹3/unit GBI & state support), Haryana (up to ₹50,000 extra for Antyodaya PPP)
+- SBI Surya Ghar Loan: 6.00% p.a. up to ₹2 Lakh (10% margin, 0% collateral, up to 10-year tenure) and 8.15% p.a. for ₹2L–₹6L
+- Typical Solar Generation: 120–145 kWh (units) per month per kW installed capacity
 
 ## Canonical Endpoints
 - Home / Primary Calculator: https://solarcalculatorindia.com/
-- PM Surya Ghar Subsidy Guide: https://solarcalculatorindia.com/pm-surya-ghar-subsidy-calculator
-- 1 kW Solar Panel Cost & Subsidy: https://solarcalculatorindia.com/1kw-solar-panel-cost-calculator
-- 2 kW Solar Panel Cost & Subsidy: https://solarcalculatorindia.com/2kw-solar-panel-cost-calculator
-- 3 kW Solar System Cost & Subsidy: https://solarcalculatorindia.com/3kw-solar-panel-cost-calculator
-- SBI Solar Loan EMI Calculator: https://solarcalculatorindia.com/sbi-solar-loan-emi-calculator
+- PM Surya Ghar Subsidy Guide: https://solarcalculatorindia.com/pm-surya-ghar-subsidy-calculator/
+- 1 kW Solar Panel Cost & Subsidy: https://solarcalculatorindia.com/1kw-solar-panel-cost-calculator/
+- 2 kW Solar Panel Cost & Subsidy: https://solarcalculatorindia.com/2kw-solar-panel-cost-calculator/
+- 3 kW Solar System Cost & Subsidy: https://solarcalculatorindia.com/3kw-solar-panel-cost-calculator/
+- SBI Solar Loan EMI Calculator: https://solarcalculatorindia.com/sbi-solar-loan-emi-calculator/
 
 ## State Specific Guides
-- Rajasthan Solar Calculator: https://solarcalculatorindia.com/solar-calculator-rajasthan
-- Delhi Solar Calculator: https://solarcalculatorindia.com/solar-calculator-delhi
-- Karnataka Solar Calculator: https://solarcalculatorindia.com/solar-calculator-karnataka
-- Maharashtra Solar Calculator: https://solarcalculatorindia.com/solar-calculator-maharashtra
-- Gujarat Solar Calculator: https://solarcalculatorindia.com/solar-calculator-gujarat
-- Uttar Pradesh Solar Calculator: https://solarcalculatorindia.com/solar-calculator-uttar-pradesh
-- West Bengal Solar Calculator: https://solarcalculatorindia.com/solar-calculator-west-bengal
+- Rajasthan Solar Calculator: https://solarcalculatorindia.com/solar-calculator-rajasthan/
+- Delhi Solar Calculator: https://solarcalculatorindia.com/solar-calculator-delhi/
+- Karnataka Solar Calculator: https://solarcalculatorindia.com/solar-calculator-karnataka/
+- Maharashtra Solar Calculator: https://solarcalculatorindia.com/solar-calculator-maharashtra/
+- Gujarat Solar Calculator: https://solarcalculatorindia.com/solar-calculator-gujarat/
+- Uttar Pradesh Solar Calculator: https://solarcalculatorindia.com/solar-calculator-uttar-pradesh/
+- West Bengal Solar Calculator: https://solarcalculatorindia.com/solar-calculator-west-bengal/
+- Odisha Solar Calculator: https://solarcalculatorindia.com/solar-calculator-odisha/
+- Haryana Solar Calculator: https://solarcalculatorindia.com/solar-calculator-haryana/
 
 ## Trust & Legal
 - Official Support Email: contact@solarcalculatorindia.com
-- About Us: https://solarcalculatorindia.com/about-us
-- Privacy Policy: https://solarcalculatorindia.com/privacy-policy
-- Terms of Service: https://solarcalculatorindia.com/terms-of-service
+- About Us: https://solarcalculatorindia.com/about-us/
+- Privacy Policy: https://solarcalculatorindia.com/privacy-policy/
+- Terms of Service: https://solarcalculatorindia.com/terms-of-service/
